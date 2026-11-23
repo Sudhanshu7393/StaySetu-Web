@@ -72,13 +72,13 @@ const Hero = ({ purpose = 'rent', onPurposeChange }) => {
         if (selectedRegion !== 'All India') {
             list = list.filter(c => c.region === selectedRegion);
         }
-        if (citySearchText.trim()) {
-            const q = citySearchText.toLowerCase().trim();
+        const q = (citySearchText || '').trim().toLowerCase();
+        if (q) {
             list = ALL_INDIAN_CITIES.filter(c =>
-                c.name.toLowerCase().includes(q) ||
-                c.state.toLowerCase().includes(q) ||
-                c.region.toLowerCase().includes(q) ||
-                c.badge.toLowerCase().includes(q)
+                String(c?.name || '').toLowerCase().includes(q) ||
+                String(c?.state || '').toLowerCase().includes(q) ||
+                String(c?.region || '').toLowerCase().includes(q) ||
+                String(c?.badge || '').toLowerCase().includes(q)
             );
         }
         return list;

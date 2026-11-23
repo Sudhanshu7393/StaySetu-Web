@@ -176,10 +176,11 @@ const Roommates = () => {
     };
 
     const filtered = requests.filter(r => {
-        const text = `${r.location || ''} ${r.locality || ''} ${r.city || ''} ${r.college || ''} ${r.description || ''} ${r.about || ''} ${r.name || ''}`.toLowerCase();
-        const matchSearch = !searchQuery || text.includes(searchQuery.toLowerCase().trim());
-        const gen = (r.gender || r.genderPreference || 'any').toLowerCase();
-        const targetGender = filterGender.toLowerCase();
+        const text = `${r?.location || ''} ${r?.locality || ''} ${r?.city || ''} ${r?.college || ''} ${r?.description || ''} ${r?.about || ''} ${r?.name || ''}`.toLowerCase();
+        const q = (searchQuery || '').trim().toLowerCase();
+        const matchSearch = !q || text.includes(q);
+        const gen = String(r?.gender || r?.genderPreference || 'any').toLowerCase();
+        const targetGender = String(filterGender || 'all').toLowerCase();
         const matchGender = targetGender === 'all' || 
             (targetGender === 'male' && (gen === 'boys' || gen === 'male')) ||
             (targetGender === 'female' && (gen === 'girls' || gen === 'female')) ||

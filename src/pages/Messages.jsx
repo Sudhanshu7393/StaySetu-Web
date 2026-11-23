@@ -204,9 +204,11 @@ const Messages = () => {
         }
     }, [targetUserId, user, loadingConvs, conversations]);
 
-    const filteredConvs = conversations.filter(c =>
-        c.name.toLowerCase().includes(searchQuery.toLowerCase())
-    );
+    const filteredConvs = conversations.filter(c => {
+        const q = (searchQuery || '').trim().toLowerCase();
+        if (!q) return true;
+        return String(c?.name || '').toLowerCase().includes(q);
+    });
 
     const formatTime = (ts) => {
         if (!ts) return '';

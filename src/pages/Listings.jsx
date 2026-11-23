@@ -115,16 +115,16 @@ const Listings = () => {
             } else {
                 results = results.filter(l => (Number(l.price) || 0) <= priceRange);
             }
-            if (searchQuery) {
-                const q = searchQuery.toLowerCase().trim();
+            const q = (searchQuery || '').trim().toLowerCase();
+            if (q) {
                 results = results.filter(l =>
-                    (l.title || '').toLowerCase().includes(q) ||
-                    (l.location || '').toLowerCase().includes(q) ||
-                    (l.city || '').toLowerCase().includes(q) ||
-                    (l.locality || '').toLowerCase().includes(q) ||
-                    (l.address || '').toLowerCase().includes(q) ||
-                    (l.description || '').toLowerCase().includes(q) ||
-                    (l.nearbyCollege || l.nearby_college || '').toLowerCase().includes(q)
+                    String(l?.title || '').toLowerCase().includes(q) ||
+                    String(l?.location || '').toLowerCase().includes(q) ||
+                    String(l?.city || '').toLowerCase().includes(q) ||
+                    String(l?.locality || '').toLowerCase().includes(q) ||
+                    String(l?.address || '').toLowerCase().includes(q) ||
+                    String(l?.description || '').toLowerCase().includes(q) ||
+                    String(l?.nearbyCollege || l?.nearby_college || '').toLowerCase().includes(q)
                 );
             }
 

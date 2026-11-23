@@ -45,11 +45,12 @@ const Maids = () => {
     }, []);
 
     const filteredMaids = maids.filter(m => {
-        const matchesSearch = !searchTerm ||
-            m.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            m.location?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            m.description?.toLowerCase().includes(searchTerm.toLowerCase());
-        const matchesType = filterType === 'all' || m.serviceType === filterType;
+        const query = (searchTerm || '').trim().toLowerCase();
+        const matchesSearch = !query ||
+            String(m?.title || '').toLowerCase().includes(query) ||
+            String(m?.location || '').toLowerCase().includes(query) ||
+            String(m?.description || '').toLowerCase().includes(query);
+        const matchesType = filterType === 'all' || m?.serviceType === filterType;
         return matchesSearch && matchesType;
     });
 

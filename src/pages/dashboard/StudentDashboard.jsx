@@ -234,13 +234,14 @@ const StudentDashboard = () => {
     };
 
     const filteredListings = listings.filter(listing => {
-        const searchLower = searchQuery.toLowerCase();
-        const matchesSearch = !searchQuery ||
-            listing.title?.toLowerCase().includes(searchLower) ||
-            listing.location?.toLowerCase().includes(searchLower) ||
-            listing.type?.toLowerCase().includes(searchLower) ||
-            listing.college?.toLowerCase().includes(searchLower) ||
-            listing.description?.toLowerCase().includes(searchLower);
+        const searchLower = (searchQuery || '').trim().toLowerCase();
+        const matchesSearch = !searchLower ||
+            String(listing?.title || '').toLowerCase().includes(searchLower) ||
+            String(listing?.location || '').toLowerCase().includes(searchLower) ||
+            String(listing?.type || '').toLowerCase().includes(searchLower) ||
+            String(listing?.college || '').toLowerCase().includes(searchLower) ||
+            String(listing?.nearbyCollege || '').toLowerCase().includes(searchLower) ||
+            String(listing?.description || '').toLowerCase().includes(searchLower);
 
         const matchesType = propertyType === 'all' || listing.type === propertyType;
         const matchesPrice = Number(listing.price) <= priceRange;
