@@ -48,7 +48,7 @@ const ScheduleVisitModal = ({ isOpen, onClose, property, initialMode = 'visit' }
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const cleanPhone = phone.trim().replace(/\D/g, '');
+        const cleanPhone = String(phone || '').trim().replace(/\D/g, '');
         if (cleanPhone.length < 10) {
             alert('Please enter a valid 10-digit WhatsApp / Phone number so we can coordinate your visit.');
             return;
@@ -56,8 +56,9 @@ const ScheduleVisitModal = ({ isOpen, onClose, property, initialMode = 'visit' }
 
         setSubmitting(true);
 
-        const clientName = name.trim() || profile?.fullName || user?.name || (isSale ? 'Buyer' : 'Student');
-        const clientCollege = (!isSale && college.trim()) ? ` (${college.trim()})` : '';
+        const clientName = String(name || '').trim() || profile?.fullName || user?.name || (isSale ? 'Buyer' : 'Student');
+        const cleanCollege = String(college || '').trim();
+        const clientCollege = (!isSale && cleanCollege) ? ` (${cleanCollege})` : '';
 
         const ownerName = property.owner?.name || (isSale ? 'Property Seller' : (String(property.listedBy || 'owner').toLowerCase() === 'owner' ? 'Property Owner' : 'Broker'));
         const ownerNumber = property.whatsappNumber || property.phoneNumber || property.phone_number || property.owner_phone || '';

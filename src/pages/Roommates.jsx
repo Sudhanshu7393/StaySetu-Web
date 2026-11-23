@@ -138,7 +138,7 @@ const Roommates = () => {
                     name: profile?.fullName || profile?.name || user.name || (user.email ? user.email.split('@')[0] : 'Student'),
                     locality: form.location,
                     location: form.location,
-                    city: form.location.includes(',') ? form.location.split(',')[1].trim() : 'Ghaziabad',
+                    city: String(form?.location || '').includes(',') ? (String(form.location).split(',')[1] || '').trim() || 'Ghaziabad' : (String(form?.location || '').trim() || 'Ghaziabad'),
                     college: form.college,
                     budget: parseFloat(form.budget) || 0,
                     contact_phone: form.whatsapp,

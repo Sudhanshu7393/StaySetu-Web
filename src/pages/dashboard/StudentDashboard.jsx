@@ -180,7 +180,7 @@ const StudentDashboard = () => {
                 name: profile?.fullName || profile?.name || user.name || (user.email ? user.email.split('@')[0] : 'Student'),
                 locality: roommateForm.location,
                 location: roommateForm.location,
-                city: roommateForm.location.includes(',') ? roommateForm.location.split(',')[1].trim() : 'Ghaziabad',
+                city: String(roommateForm?.location || '').includes(',') ? (String(roommateForm.location).split(',')[1] || '').trim() || 'Ghaziabad' : (String(roommateForm?.location || '').trim() || 'Ghaziabad'),
                 college: roommateForm.college,
                 budget: parseFloat(roommateForm.budget) || null,
                 gender: roommateForm.gender_preference || 'any',
@@ -915,7 +915,7 @@ const StudentDashboard = () => {
                                             </div>
 
                                             <div className="flex flex-col gap-2">
-                                                {request.requesterPhone && !request.requesterPhone.includes('@') ? (
+                                                {request.requesterPhone && !String(request.requesterPhone).includes('@') ? (
                                                     <>
                                                         <a
                                                             href={`tel:${request.requesterPhone}`}

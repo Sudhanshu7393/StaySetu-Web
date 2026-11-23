@@ -91,9 +91,10 @@ const Listings = () => {
 
             // College / Area filter
             if (collegeFilter !== 'all') {
+                const cf = String(collegeFilter || '').toLowerCase();
                 results = results.filter(l => {
-                    const text = `${l.nearbyCollege || ''} ${l.nearby_college || ''} ${l.location || ''} ${l.city || ''} ${l.locality || ''} ${l.title || ''}`.toLowerCase();
-                    return text.includes(collegeFilter.toLowerCase());
+                    const text = `${l?.nearbyCollege || ''} ${l?.nearby_college || ''} ${l?.location || ''} ${l?.city || ''} ${l?.locality || ''} ${l?.title || ''}`.toLowerCase();
+                    return text.includes(cf);
                 });
             }
 
@@ -570,7 +571,7 @@ const Listings = () => {
                                             key={i}
                                             type="button"
                                             onClick={() => {
-                                                setSearchQuery(s.display_name.split(',')[0]);
+                                                setSearchQuery(String(s?.display_name || '').split(',')[0]);
                                                 setUserCoords({ lat: parseFloat(s.lat), lng: parseFloat(s.lon) });
                                                 setShowSuggestions(false);
                                                 fetchListings();

@@ -822,7 +822,7 @@ const PropertyDetails = () => {
 
                             <div className="flex items-center gap-3 mb-5">
                                 <div className="w-11 h-11 bg-rose-500 rounded-2xl flex items-center justify-center text-white font-extrabold text-sm shadow-sm shadow-rose-500/20">
-                                    {(property.owner?.name || (isSale ? 'S' : 'O')).charAt(0).toUpperCase()}
+                                    {String(property?.owner?.name || (isSale ? 'S' : 'O')).charAt(0).toUpperCase()}
                                 </div>
                                 <div>
                                     <h4 className="font-bold text-zinc-900 text-sm">
