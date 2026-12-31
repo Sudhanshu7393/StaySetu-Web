@@ -4,8 +4,11 @@ import { Mail, MapPin, ArrowUpRight, Instagram, Youtube, Phone } from 'lucide-re
 
 const Footer = () => {
     return (
-        <footer className="relative z-10 bg-[#0e1015] text-zinc-400 pt-16 pb-10 overflow-hidden border-t border-white/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <footer className="relative z-10 bg-[#050507] text-zinc-400 pt-20 pb-12 overflow-hidden border-t border-white/[0.08]">
+            <div className="spotlight-divider absolute top-0 inset-x-0" />
+            <div className="dof-orb -bottom-24 left-1/3 w-[480px] h-[280px] bg-rose-600/10" />
+            <div className="cinema-grain absolute inset-0 pointer-events-none" />
+            <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
 
                     {/* Brand */}
@@ -67,7 +70,7 @@ const Footer = () => {
                                 { id: 'e2', label: 'Girls PG', to: '/listings?type=PG&gender=Girls', desc: 'Vetted and verified girls only spaces.' },
                                 { id: 'e3', label: 'Flats & Apartments', to: '/listings?type=Flat', desc: 'Independent student flats.' },
                                 { id: 'e4', label: 'Student Hostels', to: '/listings?type=Hostel', desc: 'Hostels with mess & security.' },
-                                { id: 'e5', label: 'List Your Property', to: '/signup', desc: 'Earn by listing your vacant property.' },
+                                { id: 'e5', label: 'List Your Property', to: '/dashboard/add-listing', desc: 'List your vacant property directly.' },
                             ].map((link) => (
                                 <li key={link.label} className="group">
                                     <Link to={link.to} className="flex items-center justify-between text-xs font-semibold text-zinc-400 hover:text-rose-400 transition-colors">

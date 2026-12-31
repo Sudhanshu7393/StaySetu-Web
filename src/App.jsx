@@ -80,13 +80,14 @@ const AppContent = () => {
   const isPropertyDetails = location.pathname.startsWith('/property/');
   const isMessages = location.pathname === '/messages';
   const shouldHideBottomNav = shouldHide || isPropertyDetails;
+  const isHome = location.pathname === '/';
   const hideFooterOnMobile = location.pathname === '/listings' || location.pathname === '/messages';
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className={`flex flex-col min-h-screen ${isHome ? 'bg-[#070709]' : 'bg-white'}`}>
       <ScrollToTop />
       {!shouldHide && <Navbar />}
-      <main className={`flex-grow ${!shouldHide && !isMessages ? 'pb-24 md:pb-0' : ''}`}>
+      <main className={`flex-grow ${!shouldHide && !isMessages && !isHome ? 'pb-24 md:pb-0' : isHome ? 'pb-16 md:pb-0 bg-[#070709]' : ''}`}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />

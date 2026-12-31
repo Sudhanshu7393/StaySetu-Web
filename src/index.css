@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,7 +7,13 @@
 :root {
   --brand-rose: #E11D48;
   --brand-rose-dark: #BE123C;
+  --brand-rose-glow: rgba(225, 29, 72, 0.28);
   --brand-charcoal: #18181B;
+  --cinema-void: #070709;
+  --cinema-surface: #0D0E13;
+  --cinema-elevated: #13151C;
+  --cinema-ivory: #F5F2EC;
+  --cinema-warm: rgba(245, 212, 169, 0.16);
   --surface: #FFFFFF;
   --surface-muted: #FAFAFA;
   --text-primary: #18181B;
@@ -19,7 +25,6 @@
 /* ── Base ─────────────────────────────────────── */
 @layer base {
   * {
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -39,12 +44,153 @@
     font-weight: 800;
     letter-spacing: -0.025em;
     color: #18181B;
-    line-height: 1.2;
+    line-height: 1.15;
   }
 
   ::selection {
     background: #E11D48;
     color: #FFFFFF;
+  }
+}
+
+/* Keep heading color inheriting cleanly inside low-key dark showcase worlds */
+.cinematic-world h1,
+.cinematic-world h2,
+.cinematic-world h3,
+.cinematic-world h4,
+.cinematic-world h5,
+.cinematic-world h6 {
+  color: inherit;
+}
+
+.cinematic-world {
+  background-color: var(--cinema-void);
+  color: var(--cinema-ivory);
+  position: relative;
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.scene-text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+}
+
+.scene-text-stroke-rose {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(225, 29, 72, 0.28);
+}
+
+/* Subtle organic film grain overlay for low-key cinema depth */
+.cinema-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+}
+
+/* Controlled low-key lighting cones */
+.cinema-vignette {
+  background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 32%, rgba(7, 7, 9, 0.65) 75%, rgba(7, 7, 9, 0.96) 100%);
+}
+
+.glass-obsidian {
+  background: linear-gradient(145deg, rgba(22, 24, 32, 0.72), rgba(10, 11, 15, 0.84));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 24px 60px -20px rgba(0, 0, 0, 0.78);
+}
+
+.rim-card {
+  background: linear-gradient(160deg, rgba(22, 24, 32, 0.9) 0%, rgba(11, 12, 17, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 20px 50px -22px rgba(0, 0, 0, 0.8);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.4s ease,
+              box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rim-card:hover {
+  border-color: rgba(225, 29, 72, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 28px 64px -20px rgba(0, 0, 0, 0.92),
+    0 0 42px -18px rgba(225, 29, 72, 0.45);
+}
+
+.spotlight-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.14) 28%, rgba(225, 29, 72, 0.45) 50%, rgba(255, 255, 255, 0.14) 72%, transparent 100%);
+}
+
+/* Depth-of-field radial mist orbs */
+.dof-orb {
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Scrollbar hiding utility */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Clip mask for editorial line reveals */
+.reveal-mask {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+/* Smooth keyframes */
+@keyframes cinemaKenBurns {
+  0% { transform: scale(1.04) translate3d(0, 0, 0); }
+  50% { transform: scale(1.11) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(1.04) translate3d(0, 0, 0); }
+}
+
+.animate-ken-burns {
+  animation: cinemaKenBurns 26s ease-in-out infinite;
+}
+
+@keyframes scrollCuePulse {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(7px); opacity: 1; }
+}
+
+.animate-scroll-cue {
+  animation: scrollCuePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes cinemaFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: cinemaFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-scroll-cue,
+  .animate-pulse {
+    animation: none !important;
   }
 }
 

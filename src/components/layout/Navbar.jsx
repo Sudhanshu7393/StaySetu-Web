@@ -61,32 +61,36 @@ const Navbar = () => {
     const isAdmin = profile?.role === 'admin' || (user?.email && ADMIN_EMAILS.includes(user.email.toLowerCase()));
     const dashPath = (role === 'owner' || role === 'broker') ? '/owner-dashboard' : '/dashboard';
 
-    const isTransparent = location.pathname === '/' && !scrolled && !isOpen;
+    const isHome = location.pathname === '/';
+    const isTransparent = isHome && !scrolled && !isOpen;
+    const isDarkNav = isHome;
 
     return (
         <>
             <nav
-                className={`fixed top-0 w-full z-50 transition-all duration-300 px-4 py-2 ${
+                className={`fixed top-0 w-full z-50 transition-all duration-500 px-4 py-2 ${
                     isTransparent
-                        ? 'bg-gradient-to-b from-black/80 via-black/40 to-transparent border-transparent text-white'
-                        : 'bg-white/95 backdrop-blur-xl border-b border-zinc-200/80 shadow-sm text-zinc-900'
+                        ? 'bg-gradient-to-b from-[#070709]/85 via-[#070709]/40 to-transparent border-b border-transparent text-white'
+                        : isDarkNav
+                            ? 'bg-[#070709]/82 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_12px_40px_-16px_rgba(0,0,0,0.85)] text-white'
+                            : 'bg-white/95 backdrop-blur-xl border-b border-zinc-200/80 shadow-sm text-zinc-900'
                 } ${isVisible ? 'translate-y-0' : '-translate-y-full shadow-none'}`}
             >
-                <div className="max-w-7xl mx-auto px-2">
+                <div className="max-w-[1440px] mx-auto px-1 sm:px-4">
                     <div className="flex justify-between h-16 items-center relative">
                         
                         {/* Logo on Left */}
                         <div className="flex items-center gap-6 lg:gap-8">
                             <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group select-none" onClick={() => setIsOpen(false)}>
                                 <div className={`h-10 w-10 sm:h-11 sm:w-11 rounded-2xl flex items-center justify-center p-1.5 transition-transform duration-300 group-hover:scale-105 border shadow-sm overflow-hidden ${
-                                    isTransparent ? 'bg-white/95 border-white/40 shadow-black/20' : 'bg-white border-zinc-200/80'
+                                    isDarkNav ? 'bg-white/95 border-white/25 shadow-black/30' : 'bg-white border-zinc-200/80'
                                 }`}>
                                     <img src="/logo-icon.png" alt="StaySetu Logo" className="h-full w-full object-contain filter drop-shadow-xs" />
                                 </div>
                                 <div className="flex flex-col leading-none">
                                     <div className="flex items-center tracking-tight font-black text-xl sm:text-2xl font-outfit">
-                                        <span className={isTransparent ? 'text-white' : 'text-zinc-950'}>Stay</span>
-                                        <span className="bg-gradient-to-r from-rose-500 via-rose-600 to-pink-600 bg-clip-text text-transparent">Setu</span>
+                                        <span className={isDarkNav ? 'text-white' : 'text-zinc-950'}>Stay</span>
+                                        <span className="bg-gradient-to-r from-rose-400 via-rose-500 to-pink-500 bg-clip-text text-transparent">Setu</span>
                                         <span className="inline-block w-1.5 h-1.5 rounded-full bg-rose-500 ml-0.5 animate-pulse" />
                                     </div>
                                 </div>
@@ -102,8 +106,8 @@ const Navbar = () => {
                                             to={link.path}
                                             className={`relative py-1.5 text-xs font-extrabold transition-all ${
                                                 active
-                                                    ? 'text-rose-500'
-                                                    : (isTransparent ? 'text-zinc-200 hover:text-white' : 'text-zinc-600 hover:text-zinc-950')
+                                                    ? 'text-rose-400'
+                                                    : (isDarkNav ? 'text-zinc-300 hover:text-white' : 'text-zinc-600 hover:text-zinc-950')
                                             }`}
                                         >
                                             {link.name}
@@ -123,21 +127,21 @@ const Navbar = () => {
                                 target="_blank" 
                                 rel="noopener noreferrer"
                                 className={`hidden lg:flex items-center gap-1.5 text-xs font-extrabold border px-3 py-1.5 rounded-full transition-all duration-200 shadow-2xs group ${
-                                    isTransparent
-                                        ? 'text-white bg-white/10 hover:bg-white/20 border-white/20'
+                                    isDarkNav
+                                        ? 'text-zinc-200 hover:text-white bg-white/[0.06] hover:bg-white/[0.14] border-white/15'
                                         : 'text-rose-600 hover:text-white bg-rose-50 hover:bg-gradient-to-r hover:from-purple-500 hover:via-pink-500 hover:to-rose-500 border-rose-200/90'
                                 }`}
                                 title="Follow StaySetu on Instagram (@stay.setu)"
                             >
-                                <Instagram size={13} className={isTransparent ? 'text-white' : 'text-rose-600 group-hover:text-white'} />
+                                <Instagram size={13} className={isDarkNav ? 'text-rose-400' : 'text-rose-600 group-hover:text-white'} />
                                 <span>Instagram</span>
                             </a>
 
                             <Link 
                                 to="/dashboard/add-listing" 
                                 className={`text-xs font-bold border px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1.5 ${
-                                    isTransparent
-                                        ? 'text-white bg-white/15 hover:bg-white/25 border-white/30'
+                                    isDarkNav
+                                        ? 'text-white bg-white/[0.08] hover:bg-white/[0.16] border-white/20'
                                         : 'text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border-rose-200/80'
                                 }`}
                             >
@@ -150,18 +154,18 @@ const Navbar = () => {
                                     <button
                                         onClick={() => setDropdownOpen(!dropdownOpen)}
                                         className={`flex items-center gap-2.5 border pl-1.5 pr-3 py-1.5 rounded-full transition-all shadow-xs group ${
-                                            isTransparent
-                                                ? 'bg-white/15 hover:bg-white/25 border-white/25 text-white'
+                                            isDarkNav
+                                                ? 'bg-white/[0.08] hover:bg-white/[0.16] border-white/20 text-white'
                                                 : 'bg-zinc-50 hover:bg-zinc-100 border-zinc-200 text-zinc-900'
                                         }`}
                                     >
-                                        <div className="w-7 h-7 rounded-full bg-rose-500 flex items-center justify-center text-white text-xs font-extrabold shadow-xs">
+                                        <div className="w-7 h-7 rounded-full bg-rose-600 flex items-center justify-center text-white text-xs font-extrabold shadow-xs">
                                             {(profile?.fullName || profile?.name || 'U').charAt(0).toUpperCase()}
                                         </div>
-                                        <span className={`text-xs font-bold ${isTransparent ? 'text-white' : 'text-zinc-800'}`}>
+                                        <span className={`text-xs font-bold ${isDarkNav ? 'text-white' : 'text-zinc-800'}`}>
                                             {(profile?.fullName || profile?.name || 'User').split(' ')[0]}
                                         </span>
-                                        <ChevronDown size={14} className={`transition-transform duration-200 ${isTransparent ? 'text-zinc-300' : 'text-zinc-400'} ${dropdownOpen ? 'rotate-180' : ''}`} />
+                                        <ChevronDown size={14} className={`transition-transform duration-200 ${isDarkNav ? 'text-zinc-300' : 'text-zinc-400'} ${dropdownOpen ? 'rotate-180' : ''}`} />
                                     </button>
 
                                     {/* Dropdown Menu */}
@@ -204,13 +208,13 @@ const Navbar = () => {
                             ) : (
                                 <div className="flex items-center gap-2">
                                     <Link to="/login" className={`text-xs font-extrabold px-3 py-1.5 transition-colors ${
-                                        isTransparent ? 'text-zinc-200 hover:text-white' : 'text-zinc-700 hover:text-zinc-950'
+                                        isDarkNav ? 'text-zinc-200 hover:text-white' : 'text-zinc-700 hover:text-zinc-950'
                                     }`}>
                                         Log In
                                     </Link>
                                     <Link 
                                         to="/signup" 
-                                        className="bg-rose-500 hover:bg-rose-600 text-white font-extrabold py-2 px-5 text-xs rounded-full shadow-sm shadow-rose-500/20 transition-all hover:scale-[1.02]"
+                                        className="bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-2 px-5 text-xs rounded-full shadow-sm shadow-rose-500/25 transition-all hover:scale-[1.02]"
                                     >
                                         Sign Up
                                     </Link>
@@ -221,9 +225,10 @@ const Navbar = () => {
                         {/* Mobile Hamburger */}
                         <button
                             onClick={() => setIsOpen(!isOpen)}
+                            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
                             className={`md:hidden w-10 h-10 flex items-center justify-center rounded-xl border transition-colors ${
-                                isTransparent
-                                    ? 'text-white bg-white/15 backdrop-blur-md border-white/25'
+                                isDarkNav
+                                    ? 'text-white bg-white/10 backdrop-blur-md border-white/20'
                                     : 'text-zinc-900 bg-zinc-100 border-zinc-200'
                             }`}
                         >

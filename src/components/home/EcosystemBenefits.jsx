@@ -1,132 +1,231 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-    Home, Users, Sparkles, ArrowRight, CheckCircle2, Building2,
+import {
+    Home, Users, Sparkles, ArrowUpRight, CheckCircle2, Building2,
     MessageCircle, Instagram
 } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const PILLARS = [
+    {
+        code: '01',
+        title: 'Verified Stays & Flats',
+        description:
+            'Vetted apartments, flats, and rooms with 100% upfront pricing, real walkthrough photos, and direct WhatsApp connect.',
+        cta: 'Browse verified stays',
+        to: '/listings',
+        icon: Home,
+        accent: '#E11D48',
+        glow: 'rgba(225,29,72,0.22)',
+    },
+    {
+        code: '02',
+        title: 'Flatmate & Roommate Finder',
+        description:
+            'Split rent smoothly and match with compatible flatmates based on campus, budget, move-in date, and lifestyle habits.',
+        cta: 'Find roommates',
+        to: '/roommates',
+        icon: Users,
+        accent: '#F59E0B',
+        glow: 'rgba(245,158,11,0.2)',
+    },
+    {
+        code: '03',
+        title: 'Cooks & Housekeeping',
+        description:
+            'Discover trusted home cooks and daily housekeeping staff across Crossings Republik, Ghaziabad, and nearby hubs.',
+        cta: 'View helper directory',
+        to: '/maids',
+        icon: Sparkles,
+        accent: '#38BDF8',
+        glow: 'rgba(56,189,248,0.2)',
+    },
+];
 
 const EcosystemBenefits = () => {
+    const sectionRef = useRef(null);
+    const wordRef = useRef(null);
+
+    useEffect(() => {
+        const el = sectionRef.current;
+        if (!el) return;
+
+        const mm = gsap.matchMedia();
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+            if (wordRef.current) {
+                gsap.fromTo(
+                    wordRef.current,
+                    { xPercent: 6 },
+                    {
+                        xPercent: -6,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: 0.75,
+                        },
+                    }
+                );
+            }
+
+            gsap.from(el.querySelectorAll('.eco-pillar-card'), {
+                y: 44,
+                opacity: 0,
+                duration: 0.85,
+                stagger: 0.12,
+                ease: 'power3.out',
+                clearProps: 'transform',
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 76%',
+                    once: true,
+                },
+            });
+        });
+
+        return () => mm.revert();
+    }, []);
+
     return (
-        <section className="py-12 sm:py-16 bg-[#F8FAFC] border-b border-zinc-200/60">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
+        <section
+            ref={sectionRef}
+            className="relative py-20 sm:py-28 bg-[#0A0B10] text-[#F5F2EC] overflow-hidden"
+        >
+            <div className="spotlight-divider absolute top-0 inset-x-0" />
+            <div className="dof-orb top-1/2 -left-24 w-[420px] h-[420px] bg-rose-600/10" />
+            <div className="dof-orb bottom-0 right-1/4 w-[380px] h-[380px] bg-sky-400/[0.08]" />
+            <div className="cinema-grain absolute inset-0 pointer-events-none" />
+
+            {/* Oversized Scene Word */}
+            <div
+                ref={wordRef}
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute inset-x-0 top-10 flex justify-center overflow-hidden will-change-transform"
+            >
+                <span className="font-display font-black uppercase tracking-[-0.04em] text-[15vw] sm:text-[12vw] leading-none scene-text-stroke opacity-35 whitespace-nowrap">
+                    ECOSYSTEM
+                </span>
+            </div>
+
+            <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
                 {/* Header */}
-                <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-black uppercase tracking-wider border border-rose-200/80 mb-2.5">
-                        <CheckCircle2 size={13} className="text-rose-600" />
-                        Everything You Need in One Place
-                    </span>
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-zinc-900 tracking-tight">
-                        Living Made Simple & Transparent
+                <div className="max-w-2xl space-y-3 mb-12 sm:mb-14">
+                    <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-rose-400">
+                        <span className="w-6 h-px bg-rose-500" />
+                        <CheckCircle2 size={12} className="text-rose-400" />
+                        <span>05 / Everything Under One Roof</span>
+                    </div>
+                    <h2 className="text-3xl sm:text-5xl font-black text-[#F5F2EC] tracking-[-0.03em] leading-[1.05]">
+                        Living Made{' '}
+                        <span className="font-editorial italic font-normal text-rose-400">
+                            Effortless & Connected.
+                        </span>
                     </h2>
-                    <p className="text-zinc-500 font-normal text-xs sm:text-sm mt-1.5 max-w-lg mx-auto">
-                        Verified homes, compatible flatmates, and trusted local help with zero hidden charges.
+                    <p className="text-zinc-400 text-xs sm:text-sm max-w-lg leading-relaxed">
+                        Verified homes, compatible flatmates, and dependable local help — curated in a single calm experience with clear, upfront terms.
                     </p>
                 </div>
 
-                {/* 3 Clean Feature Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-10">
-                    
-                    {/* 1. Verified Stays */}
-                    <div className="bg-white rounded-3xl p-6 sm:p-7 border border-zinc-200/80 hover:border-rose-300 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group">
-                        <div>
-                            <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 mb-4 group-hover:scale-105 transition-transform">
-                                <Home size={22} />
-                            </div>
-                            <h3 className="text-base sm:text-lg font-extrabold text-zinc-900 mb-1.5">
-                                Verified Stays & Flats
-                            </h3>
-                            <p className="text-zinc-500 text-xs sm:text-sm leading-relaxed mb-4">
-                                Vetted apartments, flats, and rooms with 100% upfront pricing, real photos, and direct WhatsApp connect.
-                            </p>
-                        </div>
+                {/* 3 Low-Key Feature Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-10">
+                    {PILLARS.map((pillar) => {
+                        const Icon = pillar.icon;
+                        return (
+                            <Link
+                                key={pillar.code}
+                                to={pillar.to}
+                                className="eco-pillar-card group relative rim-card rounded-[1.85rem] p-7 sm:p-8 flex flex-col justify-between overflow-hidden"
+                            >
+                                {/* Controlled corner spotlight */}
+                                <div
+                                    className="pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full blur-3xl opacity-45 group-hover:opacity-80 transition-opacity duration-500"
+                                    style={{ backgroundColor: pillar.glow }}
+                                />
 
-                        <Link
-                            to="/listings"
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 hover:text-rose-700 pt-3 border-t border-zinc-100 group-hover:translate-x-1 transition-all"
-                        >
-                            <span>Browse verified stays</span>
-                            <ArrowRight size={14} />
-                        </Link>
-                    </div>
+                                <div className="relative z-10">
+                                    <div className="flex items-center justify-between mb-6">
+                                        <div
+                                            className="w-12 h-12 rounded-2xl flex items-center justify-center border transition-transform duration-300 group-hover:scale-110"
+                                            style={{
+                                                color: pillar.accent,
+                                                borderColor: `${pillar.accent}44`,
+                                                backgroundColor: `${pillar.accent}14`,
+                                            }}
+                                        >
+                                            <Icon size={21} />
+                                        </div>
+                                        <span className="font-mono text-[11px] font-bold text-zinc-500 tracking-[0.2em]">
+                                            {pillar.code}
+                                        </span>
+                                    </div>
 
-                    {/* 2. Roommates */}
-                    <div className="bg-white rounded-3xl p-6 sm:p-7 border border-zinc-200/80 hover:border-rose-300 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group">
-                        <div>
-                            <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 mb-4 group-hover:scale-105 transition-transform">
-                                <Users size={22} />
-                            </div>
-                            <h3 className="text-base sm:text-lg font-extrabold text-zinc-900 mb-1.5">
-                                Flatmate & Roommate Finder
-                            </h3>
-                            <p className="text-zinc-500 text-xs sm:text-sm leading-relaxed mb-4">
-                                Split flat rent and match with compatible roommates based on campus, budget, and lifestyle habits.
-                            </p>
-                        </div>
+                                    <h3 className="text-lg sm:text-xl font-extrabold text-[#F5F2EC] mb-2 group-hover:text-rose-300 transition-colors">
+                                        {pillar.title}
+                                    </h3>
+                                    <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed mb-8">
+                                        {pillar.description}
+                                    </p>
+                                </div>
 
-                        <Link
-                            to="/roommates"
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 hover:text-amber-700 pt-3 border-t border-zinc-100 group-hover:translate-x-1 transition-all"
-                        >
-                            <span>Find roommates</span>
-                            <ArrowRight size={14} />
-                        </Link>
-                    </div>
-
-                    {/* 3. Maids & Cooks */}
-                    <div className="bg-white rounded-3xl p-6 sm:p-7 border border-zinc-200/80 hover:border-rose-300 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group">
-                        <div>
-                            <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 mb-4 group-hover:scale-105 transition-transform">
-                                <Sparkles size={22} />
-                            </div>
-                            <h3 className="text-base sm:text-lg font-extrabold text-zinc-900 mb-1.5">
-                                Cooks & Housekeeping
-                            </h3>
-                            <p className="text-zinc-500 text-xs sm:text-sm leading-relaxed mb-4">
-                                Find trusted home cooks and daily housekeeping staff across Crossings Republik and nearby areas.
-                            </p>
-                        </div>
-
-                        <Link
-                            to="/maids"
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700 pt-3 border-t border-zinc-100 group-hover:translate-x-1 transition-all"
-                        >
-                            <span>View helper directory</span>
-                            <ArrowRight size={14} />
-                        </Link>
-                    </div>
-
+                                <div className="relative z-10 flex items-center justify-between pt-4 border-t border-white/[0.08]">
+                                    <span className="text-xs font-extrabold tracking-wide text-zinc-200 group-hover:text-white">
+                                        {pillar.cta}
+                                    </span>
+                                    <span className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white group-hover:bg-rose-600 group-hover:border-rose-500 transition-all">
+                                        <ArrowUpRight size={14} />
+                                    </span>
+                                </div>
+                            </Link>
+                        );
+                    })}
                 </div>
 
-                {/* Sleek Owner & Community Banner */}
-                <div className="rounded-3xl bg-white p-5 sm:p-7 border border-zinc-200/80 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div className="flex items-center gap-3.5 text-left w-full sm:w-auto">
-                        <div className="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 shrink-0">
-                            <Building2 size={20} />
+                {/* Dramatic Owner & Community Showcase Banner */}
+                <div className="eco-pillar-card relative rounded-[2rem] overflow-hidden glass-obsidian p-6 sm:p-9 lg:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                    <div
+                        className="absolute inset-0 pointer-events-none opacity-35"
+                        style={{
+                            background:
+                                'radial-gradient(ellipse 65% 110% at 0% 50%, rgba(225,29,72,0.32), transparent 65%)',
+                        }}
+                    />
+
+                    <div className="relative z-10 flex items-start sm:items-center gap-4 max-w-xl">
+                        <div className="w-13 h-13 p-3.5 rounded-2xl bg-rose-600/20 border border-rose-500/35 flex items-center justify-center text-rose-400 shrink-0">
+                            <Building2 size={24} />
                         </div>
                         <div>
-                            <h4 className="text-sm sm:text-base font-extrabold text-zinc-900">
-                                Own a flat or PG? List it for ₹0 Free
+                            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-400 block mb-1">
+                                For Property Owners & Sellers
+                            </span>
+                            <h4 className="text-lg sm:text-2xl font-black text-[#F5F2EC] tracking-tight">
+                                Own a flat or PG?{' '}
+                                <span className="font-editorial italic font-normal text-rose-300">List it free today.</span>
                             </h4>
-                            <p className="text-zinc-500 text-xs mt-0.5">
-                                Reach genuine buyers and tenants with direct WhatsApp inquiries.
+                            <p className="text-zinc-400 text-xs sm:text-sm mt-1">
+                                Every submission goes through quick StaySetu verification so genuine buyers and tenants reach you directly on WhatsApp.
                             </p>
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2.5 w-full sm:w-auto shrink-0">
+                    <div className="relative z-10 flex flex-wrap items-center gap-2.5 w-full lg:w-auto shrink-0">
                         <Link
                             to="/dashboard/add-listing"
-                            className="flex-1 sm:flex-none bg-rose-500 hover:bg-rose-600 text-white font-extrabold px-5 py-2.5 rounded-full text-xs text-center transition-all shadow-xs"
+                            className="flex-1 sm:flex-none bg-[#F5F2EC] hover:bg-white text-zinc-950 font-extrabold px-6 py-3 rounded-full text-xs text-center transition-all hover:scale-[1.02]"
                         >
-                            + List Property
+                            + List Property Free
                         </Link>
                         <a
                             href="https://www.instagram.com/stay.setu/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2.5 rounded-full bg-zinc-100 hover:bg-pink-50 text-zinc-700 hover:text-pink-600 border border-zinc-200/80 transition-colors shrink-0"
+                            className="p-3 rounded-full bg-white/[0.06] hover:bg-rose-600/30 text-zinc-200 hover:text-white border border-white/15 transition-colors shrink-0"
                             title="Follow @stay.setu on Instagram"
+                            aria-label="Follow StaySetu on Instagram"
                         >
                             <Instagram size={16} />
                         </a>
@@ -134,14 +233,14 @@ const EcosystemBenefits = () => {
                             href="https://wa.me/917393011350?text=Hi%20StaySetu%20Team%2C%20I%20am%20interested%20in%20listing%20my%20property."
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 transition-colors shrink-0"
+                            className="p-3 rounded-full bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 transition-colors shrink-0"
                             title="Connect on WhatsApp"
+                            aria-label="Connect with StaySetu on WhatsApp"
                         >
                             <MessageCircle size={16} />
                         </a>
                     </div>
                 </div>
-
             </div>
         </section>
     );

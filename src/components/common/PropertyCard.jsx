@@ -12,7 +12,8 @@ const FALLBACKS = [
     'https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800&q=80',
 ];
 
-const PropertyCard = ({ property }) => {
+const PropertyCard = ({ property, variant = 'light' }) => {
+    const isDark = variant === 'cinematic';
     const isSale = property?.purpose === 'sell' || property?.purpose === 'sale' || Number(property?.price) >= 500000;
     const isRented = property?.status === 'rented';
     const isSold = property?.status === 'sold';
@@ -48,14 +49,21 @@ const PropertyCard = ({ property }) => {
 
     return (
         <>
-            <div className="group relative flex flex-col sm:flex-row bg-white rounded-3xl border border-zinc-200/80 hover:border-rose-300 hover:shadow-xl transition-all duration-300 p-3 sm:p-3.5 gap-3.5 sm:gap-4 text-zinc-900 shadow-sm overflow-hidden">
+            <div
+                className={`group relative flex flex-col sm:flex-row rounded-3xl p-3 sm:p-3.5 gap-3.5 sm:gap-4 overflow-hidden transition-all duration-500 ${
+                    isDark
+                        ? 'rim-card text-[#F5F2EC]'
+                        : 'bg-white border border-zinc-200/80 hover:border-rose-300 hover:shadow-xl text-zinc-900 shadow-sm'
+                }`}
+            >
                 
                 {/* Left: Image Container with Heart overlay */}
-                <div className="relative w-full sm:w-44 md:w-48 lg:w-52 aspect-[16/10] sm:aspect-square shrink-0 rounded-2xl overflow-hidden bg-zinc-100">
+                <div className={`relative w-full sm:w-44 md:w-48 lg:w-52 aspect-[16/10] sm:aspect-square shrink-0 rounded-2xl overflow-hidden ${isDark ? 'bg-zinc-900' : 'bg-zinc-100'}`}>
                     <img
                         src={getImgSrc(activeImage)}
                         alt={property?.title || 'Property'}
-                        className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${isUnavailable ? 'grayscale-[0.8] opacity-50' : ''}`}
+                        loading="lazy"
+                        className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${isUnavailable ? 'grayscale-[0.8] opacity-50' : ''} ${isDark ? 'brightness-[0.9] group-hover:brightness-100' : ''}`}
                         onError={() => setImgError(true)}
                     />
 
@@ -142,20 +150,28 @@ const PropertyCard = ({ property }) => {
                         <div className="flex items-start justify-between gap-3 mb-1.5">
                             <Link
                                 to={`/property/${property?.$id || property?.id || '123'}`}
-                                className="text-base sm:text-lg font-extrabold text-zinc-900 hover:text-rose-600 transition-colors line-clamp-1"
+                                className={`text-base sm:text-lg font-extrabold transition-colors line-clamp-1 ${
+                                    isDark
+                                        ? 'text-[#F5F2EC] hover:text-rose-400'
+                                        : 'text-zinc-900 hover:text-rose-600'
+                                }`}
                             >
                                 {property?.title || 'Comfortable Stay'}
                             </Link>
 
                             {/* Rating badge (matching screenshot ⭐ New or ⭐ 4.8) */}
-                            <div className="shrink-0 flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 text-[11px] font-extrabold">
+                            <div className={`shrink-0 flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-extrabold ${
+                                isDark
+                                    ? 'bg-amber-400/10 text-amber-300 border-amber-400/25'
+                                    : 'bg-amber-50 text-amber-800 border-amber-200/80'
+                            }`}>
                                 <Star size={11} className="text-amber-500 fill-amber-500" />
                                 <span>{ratingValue ? `${ratingValue}` : 'New'}</span>
                             </div>
                         </div>
 
                         {/* Location */}
-                        <div className="flex items-center text-zinc-500 text-xs font-medium mb-3">
+                        <div className={`flex items-center text-xs font-medium mb-3 ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
                             <MapPin size={13} className="text-rose-500 mr-1.5 shrink-0" />
                             <span className="truncate">{property?.location || 'Gomti Nagar, Lucknow'}</span>
                         </div>
@@ -165,22 +181,30 @@ const PropertyCard = ({ property }) => {
                             {isSale ? (
                                 <>
                                     {property?.area && (
-                                        <span className="inline-flex items-center text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-100">
-                                            📐 {property.area}
+                                        <span className={`inline-flex items-center text-[11px] font-bold px-2.5 py-1 rounded-lg border ${
+                                            isDark ? 'bg-rose-500/12 text-rose-300 border-rose-500/25' : 'bg-rose-50 text-rose-700 border-rose-100'
+                                        }`}>
+                                            {property.area}
                                         </span>
                                     )}
                                     {property?.bedrooms && (
-                                        <span className="inline-flex items-center text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700">
+                                        <span className={`inline-flex items-center text-[11px] font-medium px-2.5 py-1 rounded-lg ${
+                                            isDark ? 'bg-white/[0.06] text-zinc-300' : 'bg-zinc-100 text-zinc-700'
+                                        }`}>
                                             {property.bedrooms} BHK
                                         </span>
                                     )}
                                     {property?.possession && (
-                                        <span className="inline-flex items-center text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700">
+                                        <span className={`inline-flex items-center text-[11px] font-medium px-2.5 py-1 rounded-lg ${
+                                            isDark ? 'bg-white/[0.06] text-zinc-300' : 'bg-zinc-100 text-zinc-700'
+                                        }`}>
                                             {property.possession}
                                         </span>
                                     )}
                                     {property?.ownership && (
-                                        <span className="inline-flex items-center text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700">
+                                        <span className={`inline-flex items-center text-[11px] font-medium px-2.5 py-1 rounded-lg ${
+                                            isDark ? 'bg-white/[0.06] text-zinc-300' : 'bg-zinc-100 text-zinc-700'
+                                        }`}>
                                             {property.ownership}
                                         </span>
                                     )}
@@ -188,20 +212,26 @@ const PropertyCard = ({ property }) => {
                             ) : (
                                 <>
                                     {property?.type && (
-                                        <span className="inline-flex items-center text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700">
+                                        <span className={`inline-flex items-center text-[11px] font-medium px-2.5 py-1 rounded-lg ${
+                                            isDark ? 'bg-white/[0.06] text-zinc-300' : 'bg-zinc-100 text-zinc-700'
+                                        }`}>
                                             {property.type === 'Flat' ? '2 BHK' : property.type}
                                         </span>
                                     )}
                                     {amenities.slice(0, 3).map((amenity, idx) => (
                                         <span
                                             key={idx}
-                                            className="inline-flex items-center text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700"
+                                            className={`inline-flex items-center text-[11px] font-medium px-2.5 py-1 rounded-lg ${
+                                                isDark ? 'bg-white/[0.06] text-zinc-300' : 'bg-zinc-100 text-zinc-700'
+                                            }`}
                                         >
                                             {amenity === 'WiFi' ? 'Wi-Fi' : amenity}
                                         </span>
                                     ))}
                                     {property?.attachedBathroom !== false && (
-                                        <span className="inline-flex items-center text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700">
+                                        <span className={`inline-flex items-center text-[11px] font-medium px-2.5 py-1 rounded-lg ${
+                                            isDark ? 'bg-white/[0.06] text-zinc-300' : 'bg-zinc-100 text-zinc-700'
+                                        }`}>
                                             Attached Bathroom
                                         </span>
                                     )}
@@ -211,44 +241,54 @@ const PropertyCard = ({ property }) => {
                     </div>
 
                     {/* Bottom Pricing & CTA Row */}
-                    <div className="flex flex-wrap sm:flex-nowrap items-end sm:items-center justify-between pt-3 border-t border-zinc-100 gap-2 mt-auto">
+                    <div className={`flex flex-wrap sm:flex-nowrap items-end sm:items-center justify-between pt-3 border-t gap-2 mt-auto ${
+                        isDark ? 'border-white/[0.08]' : 'border-zinc-100'
+                    }`}>
                         <div className="min-w-0 pr-1">
                             {isSale ? (
                                 <div>
                                     <div className="flex items-baseline gap-1.5">
-                                        <span className="text-base sm:text-lg font-black text-zinc-950">
+                                        <span className={`text-base sm:text-lg font-black ${isDark ? 'text-[#F5F2EC]' : 'text-zinc-950'}`}>
                                             {formatPropertyPrice(property?.price, 'sell')}
                                         </span>
-                                        <span className="text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-100">
+                                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${
+                                            isDark ? 'text-rose-300 bg-rose-500/15 border-rose-500/25' : 'text-rose-600 bg-rose-50 border-rose-100'
+                                        }`}>
                                             Total
                                         </span>
                                     </div>
-                                    <div className="text-[10px] text-zinc-500 font-medium flex items-center gap-1.5 flex-wrap mt-0.5">
+                                    <div className={`text-[10px] font-medium flex items-center gap-1.5 flex-wrap mt-0.5 ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
                                         <span>{property?.area ? `${property.area} • ` : ''}{property?.possession || 'Ready'}</span>
-                                        <span className="text-zinc-300">•</span>
-                                        <span className="text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded text-[10px] border border-emerald-100">
-                                            ✨ Verified Deal
+                                        <span className={isDark ? 'text-zinc-600' : 'text-zinc-300'}>•</span>
+                                        <span className={`font-semibold px-1.5 py-0.5 rounded text-[10px] border ${
+                                            isDark ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/20' : 'text-emerald-700 bg-emerald-50 border-emerald-100'
+                                        }`}>
+                                            Verified Deal
                                         </span>
                                     </div>
                                 </div>
                             ) : (
                                 <div>
                                     <div className="flex items-baseline gap-1">
-                                        <span className="text-base sm:text-lg font-extrabold text-zinc-950">
+                                        <span className={`text-base sm:text-lg font-extrabold ${isDark ? 'text-[#F5F2EC]' : 'text-zinc-950'}`}>
                                             ₹{property?.price ? Number(property.price).toLocaleString() : '8,500'}
                                         </span>
-                                        <span className="text-[11px] text-zinc-400 font-medium">/mo</span>
+                                        <span className={`text-[11px] font-medium ${isDark ? 'text-zinc-400' : 'text-zinc-400'}`}>/mo</span>
                                     </div>
-                                    <div className="text-[10px] text-zinc-500 font-medium flex items-center gap-1.5 flex-wrap mt-0.5">
+                                    <div className={`text-[10px] font-medium flex items-center gap-1.5 flex-wrap mt-0.5 ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
                                         <span>Dep: ₹{depositAmount.toLocaleString()}</span>
-                                        <span className="text-zinc-300">•</span>
+                                        <span className={isDark ? 'text-zinc-600' : 'text-zinc-300'}>•</span>
                                         {String(property?.listedBy || property?.listed_by || '').toLowerCase() === 'broker' ? (
-                                            <span className="text-zinc-700 font-semibold bg-zinc-100 px-1.5 py-0.5 rounded text-[10px]">
-                                                🤝 Broker
+                                            <span className={`font-semibold px-1.5 py-0.5 rounded text-[10px] ${
+                                                isDark ? 'text-zinc-200 bg-white/[0.08]' : 'text-zinc-700 bg-zinc-100'
+                                            }`}>
+                                                Broker
                                             </span>
                                         ) : (
-                                            <span className="text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded text-[10px] border border-emerald-100">
-                                                🏠 Direct Owner
+                                            <span className={`font-semibold px-1.5 py-0.5 rounded text-[10px] border ${
+                                                isDark ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/20' : 'text-emerald-700 bg-emerald-50 border-emerald-100'
+                                            }`}>
+                                                Direct Owner
                                             </span>
                                         )}
                                     </div>
@@ -260,13 +300,21 @@ const PropertyCard = ({ property }) => {
                             <button
                                 onClick={() => setIsVisitModalOpen(true)}
                                 disabled={isUnavailable}
-                                className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-full border border-rose-200 text-rose-600 bg-rose-50/70 hover:bg-rose-100 transition-all shrink-0"
+                                className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-full border transition-all shrink-0 cursor-pointer ${
+                                    isDark
+                                        ? 'border-white/15 text-zinc-200 bg-white/[0.06] hover:bg-white/[0.14]'
+                                        : 'border-rose-200 text-rose-600 bg-rose-50/70 hover:bg-rose-100'
+                                }`}
                             >
                                 <Clock size={11} /> Visit
                             </button>
                             <Link
                                 to={`/property/${property?.$id || property?.id || '123'}`}
-                                className="inline-flex items-center gap-1 bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs px-3.5 py-1.5 rounded-full shadow-sm shadow-rose-500/25 hover:shadow-md transition-all shrink-0 whitespace-nowrap"
+                                className={`inline-flex items-center gap-1 font-extrabold text-xs px-3.5 py-1.5 rounded-full transition-all shrink-0 whitespace-nowrap ${
+                                    isDark
+                                        ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-[0_8px_22px_-8px_rgba(225,29,72,0.85)]'
+                                        : 'bg-rose-500 hover:bg-rose-600 text-white shadow-sm shadow-rose-500/25 hover:shadow-md'
+                                }`}
                             >
                                 <span>Details</span>
                                 <ArrowRight size={12} />

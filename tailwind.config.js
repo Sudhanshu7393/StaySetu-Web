@@ -71,6 +71,7 @@ export default {
                 sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
                 display: ['Outfit', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
                 heading: ['Outfit', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                editorial: ['"Instrument Serif"', 'Georgia', 'serif'],
             },
         },
     },

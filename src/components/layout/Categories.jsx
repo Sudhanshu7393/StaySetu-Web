@@ -1,33 +1,41 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Bed, Users, Building2, Home, ArrowRight, Landmark, MapPin } from 'lucide-react';
+import { Bed, Users, Building2, Home, ArrowUpRight, Landmark, MapPin } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const RENT_CATEGORIES = [
     {
+        index: '01',
         title: 'Single Room',
-        subtitle: 'Private room',
-        image: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=600&q=80',
+        subtitle: 'Private sanctuaries for focus',
+        image: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=800&q=80',
         icon: Bed,
         link: '/listings?purpose=rent&type=PG&occupancy=single',
     },
     {
+        index: '02',
         title: 'Shared PG',
-        subtitle: 'Hostels & PG stays',
-        image: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&q=80',
+        subtitle: 'Curated hostels & community stays',
+        image: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&q=80',
         icon: Users,
         link: '/listings?purpose=rent&type=PG',
     },
     {
+        index: '03',
         title: 'Flat / Apartment',
-        subtitle: '1B / 2BHK & RK',
-        image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80',
+        subtitle: '1B, 2BHK & independent suites',
+        image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80',
         icon: Building2,
         link: '/listings?purpose=rent&type=Flat',
     },
     {
+        index: '04',
         title: 'Studio Flat',
-        subtitle: 'Compact private home',
-        image: 'https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=600&q=80',
+        subtitle: 'Compact architectural living',
+        image: 'https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800&q=80',
         icon: Home,
         link: '/listings?purpose=rent&type=Studio',
     },
@@ -35,29 +43,33 @@ const RENT_CATEGORIES = [
 
 const SALE_CATEGORIES = [
     {
+        index: '01',
         title: 'Multistorey Flats',
-        subtitle: '2, 3 & 4 BHK Apts',
+        subtitle: '2, 3 & 4 BHK sky residences',
         image: '/properties/crossings/crossings_republik_towers.jpg',
         icon: Building2,
         link: '/listings?purpose=sell&type=Flat',
     },
     {
+        index: '02',
         title: 'Independent Villas',
-        subtitle: 'Luxury Kothis & Duplex',
-        image: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&q=80',
+        subtitle: 'Private kothis & duplex homes',
+        image: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=800&q=80',
         icon: Home,
         link: '/listings?purpose=sell&type=House%2FVilla',
     },
     {
+        index: '03',
         title: 'Residential Plots',
-        subtitle: 'Freehold Land & Plots',
-        image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80',
+        subtitle: 'Freehold land & corner parcels',
+        image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80',
         icon: MapPin,
         link: '/listings?purpose=sell&type=Plot',
     },
     {
+        index: '04',
         title: 'Commercial Spaces',
-        subtitle: 'Shops & Office Spaces',
+        subtitle: 'Retail fronts & studio offices',
         image: '/properties/crossings/indirapuram_towers.jpg',
         icon: Landmark,
         link: '/listings?purpose=sell&type=Studio',
@@ -67,71 +79,145 @@ const SALE_CATEGORIES = [
 const Categories = ({ purpose = 'rent' }) => {
     const isSale = purpose === 'sell';
     const categories = isSale ? SALE_CATEGORIES : RENT_CATEGORIES;
+    const sectionRef = useRef(null);
+    const wordRef = useRef(null);
+
+    useEffect(() => {
+        const el = sectionRef.current;
+        if (!el) return;
+
+        const mm = gsap.matchMedia();
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+            if (wordRef.current) {
+                gsap.fromTo(
+                    wordRef.current,
+                    { xPercent: -6 },
+                    {
+                        xPercent: 8,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: 0.7,
+                        },
+                    }
+                );
+            }
+
+            gsap.from(el.querySelectorAll('.cat-cinema-card'), {
+                y: 48,
+                opacity: 0,
+                scale: 0.96,
+                duration: 0.9,
+                stagger: 0.1,
+                ease: 'power3.out',
+                clearProps: 'transform',
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 76%',
+                    once: true,
+                },
+            });
+        });
+
+        return () => mm.revert();
+    }, [purpose]);
 
     return (
-        <section className="py-8 sm:py-12 bg-[#FAFAFB]">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
+        <section
+            ref={sectionRef}
+            className="relative py-16 sm:py-24 bg-[#070709] text-[#F5F2EC] overflow-hidden"
+        >
+            {/* Atmospheric scene text drifting on scroll */}
+            <div
+                ref={wordRef}
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute inset-x-0 top-6 flex justify-center overflow-hidden will-change-transform"
+            >
+                <span className="font-display font-black uppercase tracking-[-0.04em] text-[18vw] sm:text-[14vw] leading-none scene-text-stroke opacity-35 whitespace-nowrap">
+                    {isSale ? 'PORTFOLIO' : 'SPACES'}
+                </span>
+            </div>
+
+            <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
                 {/* Header Row */}
-                <div className="flex items-center justify-between mb-6">
-                    <div>
-                        <h2 className="text-xl sm:text-2xl font-extrabold text-zinc-900 tracking-tight">
-                            {isSale ? 'Explore properties for sale' : 'Explore by room type'}
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+                    <div className="space-y-2">
+                        <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-rose-400">
+                            <span className="w-6 h-px bg-rose-500" />
+                            <span>02 / {isSale ? 'Asset Categories' : 'Space Typologies'}</span>
+                        </div>
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#F5F2EC] tracking-[-0.03em]">
+                            {isSale ? 'Explore by ' : 'Choose Your '}
+                            <span className="font-editorial italic font-normal text-rose-400">
+                                {isSale ? 'Property Class' : 'Living Format'}
+                            </span>
                         </h2>
-                        <p className="text-zinc-500 text-xs sm:text-sm font-normal mt-0.5">
-                            {isSale
-                                ? 'Find verified apartments, villas, and investment plots.'
-                                : 'Find a space that fits your student lifestyle.'}
-                        </p>
                     </div>
 
                     <Link
                         to={isSale ? '/listings?purpose=sell' : '/listings?purpose=rent'}
-                        className="text-xs sm:text-sm font-extrabold text-rose-600 hover:text-rose-700 flex items-center gap-1 transition-colors"
+                        className="group inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-zinc-300 hover:text-white border border-white/15 hover:border-rose-500/50 bg-white/[0.04] hover:bg-rose-600/20 px-4 py-2.5 rounded-full transition-all w-fit"
                     >
-                        <span>View all</span>
-                        <ArrowRight size={14} />
+                        <span>View Collection</span>
+                        <ArrowUpRight size={14} className="text-rose-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </Link>
                 </div>
 
-                {/* 4 Clean Room/Property Type Cards */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5">
+                {/* 4 Low-Key Editorial Image Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                     {categories.map((cat) => {
                         const Icon = cat.icon;
                         return (
                             <Link
                                 key={cat.title}
                                 to={cat.link}
-                                className="group relative bg-white rounded-3xl p-3 border border-zinc-200/80 hover:border-rose-300 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col text-center"
+                                className="cat-cinema-card group relative aspect-[4/4.6] sm:aspect-[4/4.9] rounded-[1.75rem] overflow-hidden rim-card flex flex-col justify-between p-5"
                             >
-                                {/* Top Image */}
-                                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-zinc-100 mb-3">
-                                    <img
-                                        src={cat.image}
-                                        alt={cat.title}
-                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                    />
-                                    
-                                    {/* Circular Icon Badge */}
-                                    <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white shadow-sm border border-rose-100 flex items-center justify-center text-rose-500 group-hover:bg-rose-500 group-hover:text-white transition-all">
-                                        <Icon size={14} />
-                                    </div>
+                                {/* Full-bleed image with selective dark vignette */}
+                                <img
+                                    src={cat.image}
+                                    alt={cat.title}
+                                    loading="lazy"
+                                    className="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-110 brightness-[0.78] group-hover:brightness-[0.95]"
+                                />
+                                <div
+                                    className="absolute inset-0 transition-opacity duration-500"
+                                    style={{
+                                        background:
+                                            'linear-gradient(180deg, rgba(7,7,9,0.52) 0%, rgba(7,7,9,0.12) 45%, rgba(7,7,9,0.92) 100%)',
+                                    }}
+                                />
+
+                                {/* Top Index & Icon */}
+                                <div className="relative z-10 flex items-center justify-between">
+                                    <span className="font-mono text-[10px] font-bold tracking-[0.2em] text-zinc-200/90 bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
+                                        {cat.index}
+                                    </span>
+                                    <span className="w-9 h-9 rounded-full bg-black/50 backdrop-blur-md border border-white/15 flex items-center justify-center text-white group-hover:bg-rose-600 group-hover:border-rose-500 transition-all duration-300">
+                                        <Icon size={15} />
+                                    </span>
                                 </div>
 
-                                {/* Label & Subtitle */}
-                                <div className="pt-1.5 pb-1">
-                                    <h3 className="font-extrabold text-zinc-900 text-sm group-hover:text-rose-600 transition-colors">
-                                        {cat.title}
-                                    </h3>
-                                    <p className="text-zinc-400 text-[11px] font-normal mt-0.5">
-                                        {cat.subtitle}
-                                    </p>
+                                {/* Bottom Typography */}
+                                <div className="relative z-10 flex items-end justify-between gap-3">
+                                    <div>
+                                        <h3 className="text-lg sm:text-xl font-extrabold text-[#F5F2EC] tracking-tight leading-tight group-hover:text-rose-300 transition-colors">
+                                            {cat.title}
+                                        </h3>
+                                        <p className="text-xs text-zinc-300/85 mt-1 font-normal">
+                                            {cat.subtitle}
+                                        </p>
+                                    </div>
+                                    <span className="w-9 h-9 rounded-full bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center text-white shrink-0 group-hover:bg-white group-hover:text-zinc-950 transition-all duration-300">
+                                        <ArrowUpRight size={15} />
+                                    </span>
                                 </div>
                             </Link>
                         );
                     })}
                 </div>
-
             </div>
         </section>
     );
