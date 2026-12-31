@@ -6,8 +6,8 @@ const Footer = () => {
     return (
         <footer className="relative z-10 bg-[#06070B] text-zinc-400 pt-20 pb-12 overflow-hidden border-t border-white/[0.09]">
             <div className="spotlight-divider absolute top-0 inset-x-0" />
-            <div className="dof-orb -bottom-24 left-1/3 w-[520px] h-[300px] bg-rose-500/14" />
-            <div className="dof-orb top-0 right-1/4 w-[360px] h-[220px] bg-amber-200/[0.08]" />
+            <div className="dof-orb absolute -bottom-24 left-1/3 w-[520px] h-[300px] bg-rose-500/[0.16]" />
+            <div className="dof-orb absolute top-0 right-1/4 w-[360px] h-[220px] bg-amber-200/[0.10]" />
             <div className="cinema-grain absolute inset-0 pointer-events-none" />
             <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">

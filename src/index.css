@@ -144,11 +144,13 @@
   box-shadow: 0 0 18px rgba(244, 63, 94, 0.25);
 }
 
-/* Depth-of-field radial mist orbs */
+/* Depth-of-field radial mist orbs — strictly out of document flow */
 .dof-orb {
+  position: absolute;
   border-radius: 9999px;
   filter: blur(88px);
   pointer-events: none;
+  z-index: 0;
   will-change: transform, opacity;
 }
 

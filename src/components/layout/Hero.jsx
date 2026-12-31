@@ -358,7 +358,7 @@ const Hero = ({ purpose = 'rent', onPurposeChange }) => {
             />
             <div className="light-beam-diagonal absolute inset-0" />
             {/* Warm foreground bounce + rose rim glow */}
-            <div className="dof-orb absolute -bottom-24 -left-24 w-[460px] h-[460px] sm:w-[640px] sm:h-[640px] bg-rose-500/22" />
+            <div className="dof-orb absolute -bottom-24 -left-24 w-[460px] h-[460px] sm:w-[640px] sm:h-[640px] bg-rose-500/[0.22]" />
             <div className="dof-orb absolute top-[18%] right-[12%] w-[360px] h-[360px] sm:w-[520px] sm:h-[520px] bg-amber-200/[0.16]" />
             <div className="cinema-grain absolute inset-0 pointer-events-none" />
 
@@ -407,7 +407,7 @@ const Hero = ({ purpose = 'rent', onPurposeChange }) => {
                     </span>
                 </div>
 
-                <div className="hero-intro-meta inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-200 bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+                <div className="hero-intro-meta inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-200 bg-black/[0.45] backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
                     <ShieldCheck size={13} className="text-emerald-400" />
                     <span>Verified Direct Connect</span>
                 </div>
@@ -597,7 +597,7 @@ const Hero = ({ purpose = 'rent', onPurposeChange }) => {
                         <Link
                             ref={spotlightRef}
                             to={`/property/${currentSpotlight.$id || currentSpotlight.id}`}
-                            className="group w-full max-w-[320px] glass-obsidian rounded-[1.75rem] p-3 text-left transition-colors hover:border-rose-500/45 will-change-transform"
+                            className="group w-full max-w-[320px] glass-obsidian rounded-[1.75rem] p-3 text-left transition-colors hover:border-rose-500/[0.45] will-change-transform"
                             style={{ transformStyle: 'preserve-3d' }}
                         >
                             <div className="relative aspect-[4/3] rounded-[1.25rem] overflow-hidden bg-zinc-900 mb-3.5">

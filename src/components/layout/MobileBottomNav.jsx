@@ -29,7 +29,7 @@ const MobileBottomNav = () => {
         <div
             className={`md:hidden fixed bottom-0 left-0 right-0 z-50 backdrop-blur-xl border-t px-3 py-1.5 pb-safe transition-colors duration-300 ${
                 isHome
-                    ? 'bg-[#070709]/88 border-white/10 shadow-[0_-8px_30px_rgba(0,0,0,0.6)]'
+                    ? 'bg-[#08090D]/[0.88] border-white/10 shadow-[0_-8px_30px_rgba(0,0,0,0.6)]'
                     : 'bg-white/95 border-zinc-200/80 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]'
             }`}
         >

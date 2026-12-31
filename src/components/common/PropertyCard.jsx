@@ -68,7 +68,7 @@ const PropertyCard = ({ property, variant = 'light' }) => {
                     />
 
                     {/* Gradient Overlay */}
-                    <div className={`absolute inset-0 pointer-events-none ${isDark ? 'bg-gradient-to-t from-black/45 via-transparent to-black/10' : 'bg-gradient-to-t from-black/60 via-transparent to-black/20'}`} />
+                    <div className={`absolute inset-0 pointer-events-none ${isDark ? 'bg-gradient-to-t from-black/[0.45] via-transparent to-black/10' : 'bg-gradient-to-t from-black/60 via-transparent to-black/20'}`} />
 
                     {/* Unavailable Status Overlay */}
                     {isUnavailable && (
@@ -182,7 +182,7 @@ const PropertyCard = ({ property, variant = 'light' }) => {
                                 <>
                                     {property?.area && (
                                         <span className={`inline-flex items-center text-[11px] font-bold px-2.5 py-1 rounded-lg border ${
-                                            isDark ? 'bg-rose-500/12 text-rose-300 border-rose-500/25' : 'bg-rose-50 text-rose-700 border-rose-100'
+                                            isDark ? 'bg-rose-500/[0.14] text-rose-300 border-rose-500/25' : 'bg-rose-50 text-rose-700 border-rose-100'
                                         }`}>
                                             {property.area}
                                         </span>

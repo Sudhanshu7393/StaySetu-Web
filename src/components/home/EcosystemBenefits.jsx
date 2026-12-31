@@ -72,19 +72,23 @@ const EcosystemBenefits = () => {
                 );
             }
 
-            gsap.from(el.querySelectorAll('.eco-pillar-card'), {
-                y: 44,
-                opacity: 0,
-                duration: 0.85,
-                stagger: 0.12,
-                ease: 'power3.out',
-                clearProps: 'transform',
-                scrollTrigger: {
-                    trigger: el,
-                    start: 'top 76%',
-                    once: true,
-                },
-            });
+            gsap.fromTo(
+                el.querySelectorAll('.eco-pillar-card'),
+                { y: 26, scale: 0.985 },
+                {
+                    y: 0,
+                    scale: 1,
+                    duration: 0.7,
+                    stagger: 0.1,
+                    ease: 'power3.out',
+                    clearProps: 'transform',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 90%',
+                        once: true,
+                    },
+                }
+            );
         });
 
         return () => mm.revert();
@@ -103,8 +107,8 @@ const EcosystemBenefits = () => {
                         'radial-gradient(ellipse 68% 45% at 22% 15%, rgba(251, 207, 148, 0.12) 0%, transparent 65%), radial-gradient(ellipse 58% 45% at 85% 65%, rgba(225, 29, 72, 0.12) 0%, transparent 68%)',
                 }}
             />
-            <div className="dof-orb top-1/2 -left-24 w-[460px] h-[460px] bg-rose-500/18" />
-            <div className="dof-orb bottom-0 right-1/4 w-[420px] h-[420px] bg-sky-300/[0.13]" />
+            <div className="dof-orb absolute top-1/2 -left-24 w-[460px] h-[460px] bg-rose-500/[0.20]" />
+            <div className="dof-orb absolute bottom-0 right-1/4 w-[420px] h-[420px] bg-sky-300/[0.15]" />
             <div className="cinema-grain absolute inset-0 pointer-events-none" />
 
             {/* Oversized Scene Word */}
@@ -202,7 +206,7 @@ const EcosystemBenefits = () => {
                     />
 
                     <div className="relative z-10 flex items-start sm:items-center gap-4 max-w-xl">
-                        <div className="w-13 h-13 p-3.5 rounded-2xl bg-rose-600/20 border border-rose-500/35 flex items-center justify-center text-rose-400 shrink-0">
+                        <div className="w-13 h-13 p-3.5 rounded-2xl bg-rose-600/20 border border-rose-500/[0.35] flex items-center justify-center text-rose-400 shrink-0">
                             <Building2 size={24} />
                         </div>
                         <div>

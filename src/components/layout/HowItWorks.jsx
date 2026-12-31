@@ -53,19 +53,23 @@ const HowItWorks = () => {
                 );
             }
 
-            gsap.from(el.querySelectorAll('.hiw-step'), {
-                y: 36,
-                opacity: 0,
-                duration: 0.85,
-                stagger: 0.14,
-                ease: 'power3.out',
-                clearProps: 'transform',
-                scrollTrigger: {
-                    trigger: el,
-                    start: 'top 76%',
-                    once: true,
-                },
-            });
+            gsap.fromTo(
+                el.querySelectorAll('.hiw-step'),
+                { y: 24, scale: 0.985 },
+                {
+                    y: 0,
+                    scale: 1,
+                    duration: 0.7,
+                    stagger: 0.1,
+                    ease: 'power3.out',
+                    clearProps: 'transform',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 90%',
+                        once: true,
+                    },
+                }
+            );
         });
 
         return () => mm.revert();
@@ -98,13 +102,13 @@ const HowItWorks = () => {
                             <span className="font-editorial italic font-normal text-rose-400">Works</span>
                         </h2>
                     </div>
-                    <p className="text-zinc-300/85 text-xs sm:text-sm max-w-sm leading-relaxed">
+                    <p className="text-zinc-300/[0.85] text-xs sm:text-sm max-w-sm leading-relaxed">
                         Three calm steps from discovering your shortlist to stepping inside your new address.
                     </p>
                 </div>
 
                 {/* Luminous Scroll Progress Track (Desktop) */}
-                <div className="hidden md:block relative h-[2px] bg-white/12 mb-10 overflow-hidden rounded-full">
+                <div className="hidden md:block relative h-[2px] bg-white/[0.12] mb-10 overflow-hidden rounded-full">
                     <div
                         ref={lineRef}
                         className="absolute inset-0 bg-gradient-to-r from-rose-500 via-amber-300 to-rose-400 origin-left shadow-[0_0_18px_rgba(251,191,116,0.75)]"

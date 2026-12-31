@@ -74,6 +74,8 @@ const Home = () => {
             );
         }
         setFilteredListings(list);
+        const timer = setTimeout(() => ScrollTrigger.refresh(), 120);
+        return () => clearTimeout(timer);
     }, [purpose, selectedCity, allListings]);
 
     // Scroll-driven oversized wordmark parallax for curated listings
@@ -128,8 +130,8 @@ const Home = () => {
                             'radial-gradient(ellipse 75% 48% at 50% 0%, rgba(251, 207, 148, 0.12) 0%, rgba(225, 29, 72, 0.08) 40%, transparent 72%)',
                     }}
                 />
-                <div className="dof-orb top-1/4 right-[-4%] w-[480px] h-[480px] bg-rose-500/18" />
-                <div className="dof-orb bottom-0 left-[-6%] w-[420px] h-[420px] bg-amber-200/[0.11]" />
+                <div className="dof-orb absolute top-1/4 right-[-4%] w-[480px] h-[480px] bg-rose-500/[0.20]" />
+                <div className="dof-orb absolute bottom-0 left-[-6%] w-[420px] h-[420px] bg-amber-200/[0.14]" />
                 <div className="cinema-grain absolute inset-0 pointer-events-none" />
 
                 {/* Oversized Scene Word */}

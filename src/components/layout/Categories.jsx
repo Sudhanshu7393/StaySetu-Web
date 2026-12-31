@@ -105,20 +105,23 @@ const Categories = ({ purpose = 'rent' }) => {
                 );
             }
 
-            gsap.from(el.querySelectorAll('.cat-cinema-card'), {
-                y: 48,
-                opacity: 0,
-                scale: 0.96,
-                duration: 0.9,
-                stagger: 0.1,
-                ease: 'power3.out',
-                clearProps: 'transform',
-                scrollTrigger: {
-                    trigger: el,
-                    start: 'top 76%',
-                    once: true,
-                },
-            });
+            gsap.fromTo(
+                el.querySelectorAll('.cat-cinema-card'),
+                { y: 28, scale: 0.98 },
+                {
+                    y: 0,
+                    scale: 1,
+                    duration: 0.7,
+                    stagger: 0.08,
+                    ease: 'power3.out',
+                    clearProps: 'transform',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 90%',
+                        once: true,
+                    },
+                }
+            );
         });
 
         return () => mm.revert();
@@ -137,8 +140,8 @@ const Categories = ({ purpose = 'rent' }) => {
                         'radial-gradient(ellipse 68% 50% at 50% 18%, rgba(251, 191, 116, 0.1) 0%, rgba(225, 29, 72, 0.08) 42%, transparent 72%)',
                 }}
             />
-            <div className="dof-orb top-1/3 -left-24 w-[420px] h-[420px] bg-amber-200/[0.11]" />
-            <div className="dof-orb bottom-8 right-0 w-[380px] h-[380px] bg-rose-500/14" />
+            <div className="dof-orb absolute top-1/3 -left-24 w-[420px] h-[420px] bg-amber-200/[0.14]" />
+            <div className="dof-orb absolute bottom-8 right-0 w-[380px] h-[380px] bg-rose-500/[0.18]" />
 
             {/* Atmospheric scene text drifting on scroll */}
             <div
@@ -208,7 +211,7 @@ const Categories = ({ purpose = 'rent' }) => {
 
                                 {/* Top Index & Icon */}
                                 <div className="relative z-10 flex items-center justify-between">
-                                    <span className="font-mono text-[10px] font-bold tracking-[0.2em] text-zinc-200/90 bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
+                                    <span className="font-mono text-[10px] font-bold tracking-[0.2em] text-zinc-200/90 bg-black/[0.45] backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
                                         {cat.index}
                                     </span>
                                     <span className="w-9 h-9 rounded-full bg-black/50 backdrop-blur-md border border-white/15 flex items-center justify-center text-white group-hover:bg-rose-600 group-hover:border-rose-500 transition-all duration-300">
@@ -222,7 +225,7 @@ const Categories = ({ purpose = 'rent' }) => {
                                         <h3 className="text-lg sm:text-xl font-extrabold text-[#F5F2EC] tracking-tight leading-tight group-hover:text-rose-300 transition-colors">
                                             {cat.title}
                                         </h3>
-                                        <p className="text-xs text-zinc-300/85 mt-1 font-normal">
+                                        <p className="text-xs text-zinc-300/[0.85] mt-1 font-normal">
                                             {cat.subtitle}
                                         </p>
                                     </div>
