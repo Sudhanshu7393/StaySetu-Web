@@ -63,12 +63,12 @@ const PropertyCard = ({ property, variant = 'light' }) => {
                         src={getImgSrc(activeImage)}
                         alt={property?.title || 'Property'}
                         loading="lazy"
-                        className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${isUnavailable ? 'grayscale-[0.8] opacity-50' : ''} ${isDark ? 'brightness-[0.9] group-hover:brightness-100' : ''}`}
+                        className={`w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 ${isUnavailable ? 'grayscale-[0.8] opacity-50' : ''} ${isDark ? 'brightness-[0.98] contrast-[1.04] group-hover:brightness-[1.08]' : ''}`}
                         onError={() => setImgError(true)}
                     />
 
                     {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
+                    <div className={`absolute inset-0 pointer-events-none ${isDark ? 'bg-gradient-to-t from-black/45 via-transparent to-black/10' : 'bg-gradient-to-t from-black/60 via-transparent to-black/20'}`} />
 
                     {/* Unavailable Status Overlay */}
                     {isUnavailable && (

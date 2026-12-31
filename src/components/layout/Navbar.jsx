@@ -70,9 +70,9 @@ const Navbar = () => {
             <nav
                 className={`fixed top-0 w-full z-50 transition-all duration-500 px-4 py-2 ${
                     isTransparent
-                        ? 'bg-gradient-to-b from-[#070709]/85 via-[#070709]/40 to-transparent border-b border-transparent text-white'
+                        ? 'bg-gradient-to-b from-[#08090D]/72 via-[#08090D]/32 to-transparent border-b border-transparent text-white'
                         : isDarkNav
-                            ? 'bg-[#070709]/82 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_12px_40px_-16px_rgba(0,0,0,0.85)] text-white'
+                            ? 'bg-[#08090D]/82 backdrop-blur-2xl border-b border-white/[0.11] shadow-[0_12px_40px_-16px_rgba(0,0,0,0.75)] text-white'
                             : 'bg-white/95 backdrop-blur-xl border-b border-zinc-200/80 shadow-sm text-zinc-900'
                 } ${isVisible ? 'translate-y-0' : '-translate-y-full shadow-none'}`}
             >

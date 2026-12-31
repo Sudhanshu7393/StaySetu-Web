@@ -198,9 +198,9 @@ const Hero = ({ purpose = 'rent', onPurposeChange }) => {
 
             if (bgLayerRef.current) {
                 scrollTl.to(bgLayerRef.current, {
-                    scale: 1.15,
-                    yPercent: 16,
-                    filter: 'blur(7px) brightness(0.62)',
+                    scale: 1.14,
+                    yPercent: 14,
+                    filter: 'blur(5px) brightness(0.84)',
                     ease: 'none',
                 }, 0);
             }
@@ -306,7 +306,7 @@ const Hero = ({ purpose = 'rent', onPurposeChange }) => {
     return (
         <section
             ref={heroRef}
-            className="relative w-full min-h-[94dvh] sm:min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#070709] text-[#F5F2EC]"
+            className="relative w-full min-h-[94dvh] sm:min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#08090D] text-[#FAF8F4]"
             style={{ perspective: '1400px' }}
         >
             {/* ── LAYER 0: Full-Bleed Architectural Background with Camera Zoom & Crossfade ── */}
@@ -332,24 +332,34 @@ const Hero = ({ purpose = 'rent', onPurposeChange }) => {
                 </div>
             </div>
 
-            {/* ── LAYER 1: Low-Key Lighting, Directional Shadows & Atmospheric Depth ── */}
+            {/* ── LAYER 1: Sculptural Architectural Key, Fill & Rim Lighting ── */}
             <div
                 className="absolute inset-0 pointer-events-none"
                 style={{
                     background:
-                        'linear-gradient(108deg, rgba(7,7,9,0.94) 0%, rgba(7,7,9,0.78) 42%, rgba(7,7,9,0.34) 74%, rgba(7,7,9,0.68) 100%)',
+                        'linear-gradient(104deg, rgba(8,9,13,0.86) 0%, rgba(8,9,13,0.58) 38%, rgba(8,9,13,0.16) 68%, rgba(8,9,13,0.42) 100%)',
                 }}
             />
             <div
                 className="absolute inset-0 pointer-events-none"
                 style={{
                     background:
-                        'linear-gradient(180deg, rgba(7,7,9,0.74) 0%, transparent 24%, transparent 62%, #070709 100%)',
+                        'linear-gradient(180deg, rgba(8,9,13,0.58) 0%, transparent 22%, transparent 66%, #08090D 100%)',
                 }}
             />
-            {/* Warm architectural key light + subtle crimson rim glow */}
-            <div className="dof-orb absolute -bottom-24 -left-24 w-[420px] h-[420px] sm:w-[580px] sm:h-[580px] bg-rose-600/20" />
-            <div className="dof-orb absolute top-1/4 right-[8%] w-[320px] h-[320px] sm:w-[460px] sm:h-[460px] bg-amber-300/[0.08]" />
+            {/* Warm golden-hour architectural light sweep from upper-right */}
+            <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                    background:
+                        'radial-gradient(ellipse 60% 55% at 78% 28%, rgba(253, 214, 152, 0.22) 0%, rgba(251, 146, 60, 0.08) 42%, transparent 72%)',
+                    mixBlendMode: 'screen',
+                }}
+            />
+            <div className="light-beam-diagonal absolute inset-0" />
+            {/* Warm foreground bounce + rose rim glow */}
+            <div className="dof-orb absolute -bottom-24 -left-24 w-[460px] h-[460px] sm:w-[640px] sm:h-[640px] bg-rose-500/22" />
+            <div className="dof-orb absolute top-[18%] right-[12%] w-[360px] h-[360px] sm:w-[520px] sm:h-[520px] bg-amber-200/[0.16]" />
             <div className="cinema-grain absolute inset-0 pointer-events-none" />
 
             {/* ── LAYER 2: Monumental Typography in the Scene ── */}

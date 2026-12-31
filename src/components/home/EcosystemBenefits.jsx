@@ -93,11 +93,18 @@ const EcosystemBenefits = () => {
     return (
         <section
             ref={sectionRef}
-            className="relative py-20 sm:py-28 bg-[#0A0B10] text-[#F5F2EC] overflow-hidden"
+            className="relative py-20 sm:py-28 bg-[#0E111A] text-[#FAF8F4] overflow-hidden"
         >
             <div className="spotlight-divider absolute top-0 inset-x-0" />
-            <div className="dof-orb top-1/2 -left-24 w-[420px] h-[420px] bg-rose-600/10" />
-            <div className="dof-orb bottom-0 right-1/4 w-[380px] h-[380px] bg-sky-400/[0.08]" />
+            <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                    background:
+                        'radial-gradient(ellipse 68% 45% at 22% 15%, rgba(251, 207, 148, 0.12) 0%, transparent 65%), radial-gradient(ellipse 58% 45% at 85% 65%, rgba(225, 29, 72, 0.12) 0%, transparent 68%)',
+                }}
+            />
+            <div className="dof-orb top-1/2 -left-24 w-[460px] h-[460px] bg-rose-500/18" />
+            <div className="dof-orb bottom-0 right-1/4 w-[420px] h-[420px] bg-sky-300/[0.13]" />
             <div className="cinema-grain absolute inset-0 pointer-events-none" />
 
             {/* Oversized Scene Word */}
@@ -106,7 +113,7 @@ const EcosystemBenefits = () => {
                 aria-hidden="true"
                 className="pointer-events-none select-none absolute inset-x-0 top-10 flex justify-center overflow-hidden will-change-transform"
             >
-                <span className="font-display font-black uppercase tracking-[-0.04em] text-[15vw] sm:text-[12vw] leading-none scene-text-stroke opacity-35 whitespace-nowrap">
+                <span className="font-display font-black uppercase tracking-[-0.04em] text-[15vw] sm:text-[12vw] leading-none scene-text-stroke opacity-45 whitespace-nowrap">
                     ECOSYSTEM
                 </span>
             </div>
@@ -117,7 +124,7 @@ const EcosystemBenefits = () => {
                     <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-rose-400">
                         <span className="w-6 h-px bg-rose-500" />
                         <CheckCircle2 size={12} className="text-rose-400" />
-                        <span>05 / Everything Under One Roof</span>
+                        <span>04 / Everything Under One Roof</span>
                     </div>
                     <h2 className="text-3xl sm:text-5xl font-black text-[#F5F2EC] tracking-[-0.03em] leading-[1.05]">
                         Living Made{' '}

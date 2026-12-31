@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, lazy, Suspense } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Hero from '../components/layout/Hero';
@@ -9,8 +9,6 @@ import PropertyCard from '../components/common/PropertyCard';
 import { databases, DATABASE_ID, COLLECTION, Query, parseJsonField } from '../lib/supabase';
 import { ArrowRight, Home as HomeIcon, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
-const ArchitecturalExplodedView = lazy(() => import('../components/home/ArchitecturalExplodedView'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -109,31 +107,29 @@ const Home = () => {
     };
 
     return (
-        <div className="cinematic-world min-h-screen overflow-x-clip bg-[#070709] text-[#F5F2EC]">
+        <div className="cinematic-world min-h-screen overflow-x-clip bg-[#08090D] text-[#FAF8F4]">
             {/* 1. Full-Bleed Cinematic Hero with Scroll-Controlled Camera */}
             <Hero purpose={purpose} onPurposeChange={setPurpose} />
 
-            {/* 2. Interactive 3D Architectural Exploded View (Lazy Loaded for Performance) */}
-            <Suspense
-                fallback={
-                    <div className="py-24 bg-[#070709] flex items-center justify-center">
-                        <div className="w-8 h-8 rounded-full border-2 border-rose-500 border-t-transparent animate-spin" />
-                    </div>
-                }
-            >
-                <ArchitecturalExplodedView purpose={purpose} />
-            </Suspense>
-
-            {/* 3. Low-Key Space / Property Typology Gallery */}
+            {/* 2. Sculpturally Lit Space / Property Typology Gallery */}
             <Categories purpose={purpose} />
 
-            {/* 4. Curated Residences Showcase */}
+            {/* 3. Curated Residences Showcase */}
             <section
                 ref={listingsSectionRef}
-                className="relative py-20 sm:py-28 bg-[#090A0F] overflow-hidden"
+                className="relative py-20 sm:py-28 bg-[#0C0F16] overflow-hidden"
             >
                 <div className="spotlight-divider absolute top-0 inset-x-0" />
-                <div className="dof-orb top-1/4 right-0 w-[440px] h-[440px] bg-rose-600/12" />
+                {/* Sculptural overhead studio wash + warm amber bounce */}
+                <div
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                        background:
+                            'radial-gradient(ellipse 75% 48% at 50% 0%, rgba(251, 207, 148, 0.12) 0%, rgba(225, 29, 72, 0.08) 40%, transparent 72%)',
+                    }}
+                />
+                <div className="dof-orb top-1/4 right-[-4%] w-[480px] h-[480px] bg-rose-500/18" />
+                <div className="dof-orb bottom-0 left-[-6%] w-[420px] h-[420px] bg-amber-200/[0.11]" />
                 <div className="cinema-grain absolute inset-0 pointer-events-none" />
 
                 {/* Oversized Scene Word */}
@@ -142,7 +138,7 @@ const Home = () => {
                     aria-hidden="true"
                     className="pointer-events-none select-none absolute inset-x-0 top-10 flex justify-center overflow-hidden will-change-transform"
                 >
-                    <span className="font-display font-black uppercase tracking-[-0.04em] text-[15vw] sm:text-[12vw] leading-none scene-text-stroke opacity-35 whitespace-nowrap">
+                    <span className="font-display font-black uppercase tracking-[-0.04em] text-[15vw] sm:text-[12vw] leading-none scene-text-stroke opacity-45 whitespace-nowrap">
                         {purpose === 'sell' ? 'RESIDENCES' : 'CURATED'}
                     </span>
                 </div>
@@ -153,7 +149,7 @@ const Home = () => {
                         <div className="space-y-2">
                             <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-rose-400">
                                 <span className="w-6 h-px bg-rose-500" />
-                                <span>04 / Live Inventory</span>
+                                <span>03 / Live Inventory</span>
                             </div>
                             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#F5F2EC] tracking-[-0.03em]">
                                 {purpose === 'sell' ? 'Properties for ' : 'Available Rooms & '}

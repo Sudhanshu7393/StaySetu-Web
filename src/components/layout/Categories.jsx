@@ -127,15 +127,26 @@ const Categories = ({ purpose = 'rent' }) => {
     return (
         <section
             ref={sectionRef}
-            className="relative py-16 sm:py-24 bg-[#070709] text-[#F5F2EC] overflow-hidden"
+            className="relative py-16 sm:py-24 bg-[#08090D] text-[#FAF8F4] overflow-hidden"
         >
+            {/* Warm architectural ambient bounce behind typology cards */}
+            <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                    background:
+                        'radial-gradient(ellipse 68% 50% at 50% 18%, rgba(251, 191, 116, 0.1) 0%, rgba(225, 29, 72, 0.08) 42%, transparent 72%)',
+                }}
+            />
+            <div className="dof-orb top-1/3 -left-24 w-[420px] h-[420px] bg-amber-200/[0.11]" />
+            <div className="dof-orb bottom-8 right-0 w-[380px] h-[380px] bg-rose-500/14" />
+
             {/* Atmospheric scene text drifting on scroll */}
             <div
                 ref={wordRef}
                 aria-hidden="true"
                 className="pointer-events-none select-none absolute inset-x-0 top-6 flex justify-center overflow-hidden will-change-transform"
             >
-                <span className="font-display font-black uppercase tracking-[-0.04em] text-[18vw] sm:text-[14vw] leading-none scene-text-stroke opacity-35 whitespace-nowrap">
+                <span className="font-display font-black uppercase tracking-[-0.04em] text-[18vw] sm:text-[14vw] leading-none scene-text-stroke opacity-45 whitespace-nowrap">
                     {isSale ? 'PORTFOLIO' : 'SPACES'}
                 </span>
             </div>
@@ -175,19 +186,24 @@ const Categories = ({ purpose = 'rent' }) => {
                                 to={cat.link}
                                 className="cat-cinema-card group relative aspect-[4/4.6] sm:aspect-[4/4.9] rounded-[1.75rem] overflow-hidden rim-card flex flex-col justify-between p-5"
                             >
-                                {/* Full-bleed image with selective dark vignette */}
+                                {/* Full-bleed image with balanced architectural lighting */}
                                 <img
                                     src={cat.image}
                                     alt={cat.title}
                                     loading="lazy"
-                                    className="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-110 brightness-[0.78] group-hover:brightness-[0.95]"
+                                    className="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-110 brightness-[0.94] contrast-[1.04] group-hover:brightness-[1.06]"
                                 />
                                 <div
                                     className="absolute inset-0 transition-opacity duration-500"
                                     style={{
                                         background:
-                                            'linear-gradient(180deg, rgba(7,7,9,0.52) 0%, rgba(7,7,9,0.12) 45%, rgba(7,7,9,0.92) 100%)',
+                                            'linear-gradient(180deg, rgba(8,9,13,0.34) 0%, rgba(8,9,13,0.04) 42%, rgba(8,9,13,0.86) 100%)',
                                     }}
+                                />
+                                {/* Controlled specular top-right rim sheen on hover */}
+                                <div
+                                    className="pointer-events-none absolute -top-20 -right-20 w-44 h-44 rounded-full blur-2xl opacity-0 group-hover:opacity-65 transition-opacity duration-500"
+                                    style={{ background: 'radial-gradient(circle, rgba(255,226,184,0.45), transparent 70%)' }}
                                 />
 
                                 {/* Top Index & Icon */}

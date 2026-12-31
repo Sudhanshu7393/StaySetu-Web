@@ -74,9 +74,16 @@ const HowItWorks = () => {
     return (
         <section
             ref={sectionRef}
-            className="relative py-20 sm:py-28 bg-[#070709] text-[#F5F2EC] overflow-hidden"
+            className="relative py-20 sm:py-28 bg-[#08090D] text-[#FAF8F4] overflow-hidden"
         >
             <div className="spotlight-divider absolute top-0 inset-x-0" />
+            <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                    background:
+                        'radial-gradient(ellipse 70% 55% at 50% 45%, rgba(225, 29, 72, 0.1) 0%, rgba(251, 191, 116, 0.08) 38%, transparent 72%)',
+                }}
+            />
             <div className="cinema-grain absolute inset-0 pointer-events-none" />
 
             <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
@@ -84,23 +91,23 @@ const HowItWorks = () => {
                     <div className="space-y-3">
                         <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-rose-400">
                             <span className="w-6 h-px bg-rose-500" />
-                            <span>06 / The Process</span>
+                            <span>05 / The Process</span>
                         </div>
-                        <h2 className="text-3xl sm:text-5xl font-black text-[#F5F2EC] tracking-[-0.03em]">
+                        <h2 className="text-3xl sm:text-5xl font-black text-[#FAF8F4] tracking-[-0.03em]">
                             How StaySetu{' '}
                             <span className="font-editorial italic font-normal text-rose-400">Works</span>
                         </h2>
                     </div>
-                    <p className="text-zinc-400 text-xs sm:text-sm max-w-sm leading-relaxed">
+                    <p className="text-zinc-300/85 text-xs sm:text-sm max-w-sm leading-relaxed">
                         Three calm steps from discovering your shortlist to stepping inside your new address.
                     </p>
                 </div>
 
-                {/* Progress Track (Desktop) */}
-                <div className="hidden md:block relative h-px bg-white/10 mb-10 overflow-hidden">
+                {/* Luminous Scroll Progress Track (Desktop) */}
+                <div className="hidden md:block relative h-[2px] bg-white/12 mb-10 overflow-hidden rounded-full">
                     <div
                         ref={lineRef}
-                        className="absolute inset-0 bg-gradient-to-r from-rose-600 via-rose-400 to-amber-300 origin-left"
+                        className="absolute inset-0 bg-gradient-to-r from-rose-500 via-amber-300 to-rose-400 origin-left shadow-[0_0_18px_rgba(251,191,116,0.75)]"
                     />
                 </div>
 

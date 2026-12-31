@@ -84,10 +84,10 @@ const AppContent = () => {
   const hideFooterOnMobile = location.pathname === '/listings' || location.pathname === '/messages';
 
   return (
-    <div className={`flex flex-col min-h-screen ${isHome ? 'bg-[#070709]' : 'bg-white'}`}>
+    <div className={`flex flex-col min-h-screen ${isHome ? 'bg-[#08090D]' : 'bg-white'}`}>
       <ScrollToTop />
       {!shouldHide && <Navbar />}
-      <main className={`flex-grow ${!shouldHide && !isMessages && !isHome ? 'pb-24 md:pb-0' : isHome ? 'pb-16 md:pb-0 bg-[#070709]' : ''}`}>
+      <main className={`flex-grow ${!shouldHide && !isMessages && !isHome ? 'pb-24 md:pb-0' : isHome ? 'pb-16 md:pb-0 bg-[#08090D]' : ''}`}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
