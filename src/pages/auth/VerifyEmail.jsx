@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { account } from '../../lib/supabase';
 import { useAuth } from '../../context/AuthContext';
-import { CheckCircle2, XCircle, Loader2 } from 'lucide-react';
+import { CheckCircle2, XCircle, Loader2, ArrowLeft } from 'lucide-react';
 
 const VerifyEmail = () => {
     const [searchParams] = useSearchParams();
@@ -29,7 +29,7 @@ const VerifyEmail = () => {
                     setTimeout(() => {
                         const role = profile?.role || 'student';
                         navigate((role === 'owner' || role === 'broker') ? '/owner-dashboard' : '/dashboard', { replace: true });
-                    }, 2500);
+                    }, 2200);
                 }
             } catch (err) {
                 if (active) {
@@ -48,56 +48,68 @@ const VerifyEmail = () => {
     }, [hasParams, userId, secret, checkUser, navigate, profile?.role]);
 
     return (
-        <div className="min-h-screen flex flex-col items-center justify-center px-4 bg-surface relative overflow-hidden">
-            <div className="absolute inset-0 bg-mesh pointer-events-none" />
+        <div className="cinematic-world min-h-screen flex flex-col bg-[#08090D] text-[#FAF8F4] relative overflow-hidden">
+            <div className="light-beam-diagonal absolute inset-0" />
+            <div className="dof-orb absolute top-1/4 left-1/4 w-[420px] h-[420px] bg-rose-500/[0.16]" />
+            <div className="cinema-grain absolute inset-0 pointer-events-none" />
 
-            <div className="w-full max-w-md relative z-10">
-                <div className="card-elevated p-10 animate-slide-up text-center">
-
-                    {/* Logo */}
-                    <div className="w-32 h-16 rounded-3xl flex items-center justify-center mx-auto mb-8 p-2 bg-white shadow-sm border border-slate-100 overflow-hidden">
-                        <img src="/logo.png?v=8" alt="StaySetu Logo" className="w-full h-full object-contain" />
+            <header className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 py-5 flex items-center justify-between">
+                <Link to="/" className="flex items-center gap-2.5 select-none">
+                    <div className="h-10 w-10 rounded-2xl flex items-center justify-center p-1.5 bg-white/95 border border-white/25 overflow-hidden">
+                        <img src="/logo-icon.png" alt="StaySetu Logo" className="h-full w-full object-contain" />
                     </div>
+                    <span className="flex items-center tracking-tight font-black text-xl sm:text-2xl font-outfit">
+                        <span className="text-white">Stay</span>
+                        <span className="bg-gradient-to-r from-rose-400 to-pink-500 bg-clip-text text-transparent">Setu</span>
+                    </span>
+                </Link>
+                <Link
+                    to="/"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-200 hover:text-white bg-white/[0.08] border border-white/15 px-3.5 py-2 rounded-full"
+                >
+                    <ArrowLeft size={13} />
+                    <span>Home</span>
+                </Link>
+            </header>
 
-                    {/* Verifying */}
+            <div className="relative z-10 flex-1 flex items-center justify-center px-4 pb-16">
+                <div className="w-full max-w-md glass-obsidian rounded-[2rem] p-8 sm:p-10 text-center">
                     {status === 'verifying' && (
                         <div className="animate-fade-in">
-                            <div className="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-5">
-                                <Loader2 className="text-blue-600 animate-spin" size={28} />
+                            <div className="w-16 h-16 rounded-full bg-rose-500/[0.16] border border-rose-500/30 flex items-center justify-center mx-auto mb-5">
+                                <Loader2 className="text-rose-400 animate-spin" size={28} />
                             </div>
-                            <h1 className="text-xl font-bold text-slate-900 mb-2">
+                            <h1 className="text-xl font-extrabold text-[#FAF8F4] mb-2">
                                 Verifying your email…
                             </h1>
-                            <p className="text-slate-500 text-sm">Please wait a moment.</p>
+                            <p className="text-zinc-400 text-sm">Please wait a moment.</p>
                         </div>
                     )}
 
-                    {/* Success */}
                     {status === 'success' && (
                         <div className="animate-fade-in">
-                            <div className="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-5">
-                                <CheckCircle2 className="text-emerald-500" size={32} />
+                            <div className="w-16 h-16 rounded-full bg-emerald-500/[0.16] border border-emerald-500/30 flex items-center justify-center mx-auto mb-5">
+                                <CheckCircle2 className="text-emerald-400" size={32} />
                             </div>
-                            <h1 className="text-xl font-bold text-slate-900 mb-2">
-                                Email Verified! 🎉
+                            <h1 className="text-xl font-extrabold text-[#FAF8F4] mb-2">
+                                Email Verified
                             </h1>
-                            <p className="text-slate-500 text-sm">Your account is confirmed. Redirecting to your dashboard…</p>
+                            <p className="text-zinc-400 text-sm">Your account is confirmed. Redirecting to your dashboard…</p>
                         </div>
                     )}
 
-                    {/* Error */}
                     {status === 'error' && (
                         <div className="animate-fade-in">
-                            <div className="w-16 h-16 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-5">
-                                <XCircle className="text-red-500" size={32} />
+                            <div className="w-16 h-16 rounded-full bg-rose-500/[0.16] border border-rose-500/30 flex items-center justify-center mx-auto mb-5">
+                                <XCircle className="text-rose-400" size={32} />
                             </div>
-                            <h1 className="text-xl font-bold text-slate-900 mb-2">
+                            <h1 className="text-xl font-extrabold text-[#FAF8F4] mb-2">
                                 Verification Failed
                             </h1>
-                            <p className="text-slate-500 text-sm mb-6">{errorMsg}</p>
+                            <p className="text-zinc-400 text-sm mb-6">{errorMsg}</p>
                             <button
                                 onClick={() => navigate('/login')}
-                                className="btn-primary w-full py-3"
+                                className="w-full bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-2xl transition-all cursor-pointer"
                             >
                                 Go to Login
                             </button>

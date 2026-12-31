@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { supabase, isSupabaseConfigured, account, databases, DATABASE_ID, COLLECTION, ID, Query } from '../lib/supabase';
+import { chunkStorage, getSafeRedirectPath } from '../lib/chunkStorage';
 import { DEMO_USERS } from '../lib/mockData';
 
 const AuthContext = createContext({});
@@ -118,7 +119,7 @@ export const AuthProvider = ({ children }) => {
     const signInWithDemo = async (role = 'student') => {
         setLoading(true);
         const demoUser = DEMO_USERS[role] || DEMO_USERS.student;
-        localStorage.setItem('staysetu_current_user_v3', JSON.stringify(demoUser));
+        chunkStorage.setJSON('staysetu_current_user_v3', demoUser);
         setUser(demoUser);
         setProfile(demoUser);
         setLoading(false);
@@ -138,10 +139,11 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
-    const signUpWithEmail = async (email, password, fullName, role = 'student') => {
+    const signUpWithEmail = async (email, password, fullName, role = 'student', redirectPath = '/dashboard') => {
         setLoading(true);
         try {
-            const res = await account.create(null, email, password, fullName, role);
+            const safeNext = getSafeRedirectPath(redirectPath, (role === 'owner' || role === 'broker') ? '/owner-dashboard' : '/dashboard');
+            const res = await account.create(null, email, password, fullName, role, safeNext);
             const uid = res.$id || res.id;
             const userObj = {
                 $id: uid,
@@ -151,7 +153,7 @@ export const AuthProvider = ({ children }) => {
                 fullName,
                 role
             };
-            localStorage.setItem('staysetu_current_user_v3', JSON.stringify(userObj));
+            chunkStorage.setJSON('staysetu_current_user_v3', userObj);
             setUser(userObj);
 
             // Create profile in DB
@@ -175,14 +177,11 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
-    const signInWithGoogle = async (role = 'student') => {
+    const signInWithGoogle = async (role = 'student', redirectPath = '/dashboard') => {
+        const safeNext = getSafeRedirectPath(redirectPath, (role === 'owner' || role === 'broker') ? '/owner-dashboard' : '/dashboard');
         if (isSupabaseConfigured) {
-            try {
-                await account.createOAuth2Session('google', window.location.origin + '/dashboard');
-                return;
-            } catch (err) {
-                console.warn('Google OAuth redirected or failed:', err);
-            }
+            await account.createOAuth2Session('google', `${window.location.origin}${safeNext}`);
+            return;
         }
         return signInWithDemo(role);
     };
@@ -193,8 +192,8 @@ export const AuthProvider = ({ children }) => {
         } catch (err) {
             console.error('Sign out error:', err);
         }
-        localStorage.removeItem('staysetu_current_user_v3');
-        localStorage.removeItem('staysetu_current_user_v2');
+        chunkStorage.removeItem('staysetu_current_user_v3');
+        chunkStorage.removeItem('staysetu_current_user_v2');
         setUser(null);
         setProfile(null);
     };

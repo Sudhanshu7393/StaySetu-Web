@@ -9,20 +9,25 @@ const GoogleIcon = () => (
     </svg>
 );
 
-const GoogleButton = ({ onClick, loading, text = "Continue with Google" }) => {
+const GoogleButton = ({ onClick, loading, text = "Continue with Google", variant = "light" }) => {
+    const isDark = variant === "dark";
     return (
         <button
             onClick={onClick}
             type="button"
             disabled={loading}
-            className="group w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-2xl border-2 border-slate-100 bg-white text-slate-700 font-bold transition-all duration-300 hover:border-plum-100 hover:bg-slate-50 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] active:scale-[0.98] disabled:opacity-50"
+            className={`group w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-2xl border font-bold transition-all duration-300 active:scale-[0.98] disabled:opacity-50 cursor-pointer ${
+                isDark
+                    ? 'border-white/15 bg-white/[0.08] text-white hover:bg-white/[0.14] hover:border-white/30 shadow-sm'
+                    : 'border-2 border-slate-100 bg-white text-slate-700 hover:border-rose-200 hover:bg-slate-50 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)]'
+            }`}
         >
             {loading ? (
-                <div className="w-5 h-5 border-2 border-slate-300 border-t-plum-600 rounded-full animate-spin"></div>
+                <div className={`w-5 h-5 border-2 rounded-full animate-spin ${isDark ? 'border-white/25 border-t-rose-400' : 'border-slate-300 border-t-rose-500'}`}></div>
             ) : (
                 <>
                     <GoogleIcon />
-                    <span className="text-[13px] uppercase tracking-widest">{text}</span>
+                    <span className="text-xs uppercase tracking-[0.14em]">{text}</span>
                 </>
             )}
         </button>

@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { chunkStorage, supabaseAuthStorage, getSafeRedirectPath } from './chunkStorage';
 
 // Environment variables
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
@@ -20,6 +21,8 @@ export const supabase = createClient(
             persistSession: true,
             autoRefreshToken: true,
             detectSessionInUrl: true,
+            flowType: 'pkce',
+            storage: supabaseAuthStorage,
         }
     }
 );
@@ -126,23 +129,15 @@ export const parseJsonField = (field) => {
     }
 };
 
-// Local storage key constants for fast resilient fallback
+// Chunked local storage helpers for fast, quota-safe resilient fallback
 const STORAGE_PREFIX = 'staysetu_';
 const getLocalCollection = (table) => {
-    try {
-        const val = localStorage.getItem(`${STORAGE_PREFIX}${table}_v3`);
-        return val ? JSON.parse(val) : [];
-    } catch {
-        return [];
-    }
+    const parsed = chunkStorage.getJSON(`${STORAGE_PREFIX}${table}_v3`, []);
+    return Array.isArray(parsed) ? parsed : [];
 };
 
 const setLocalCollection = (table, items) => {
-    try {
-        localStorage.setItem(`${STORAGE_PREFIX}${table}_v3`, JSON.stringify(items));
-    } catch (e) {
-        console.error('Storage write error:', e);
-    }
+    chunkStorage.setJSON(`${STORAGE_PREFIX}${table}_v3`, items);
 };
 
 // Evaluate filters on local array when offline or for fast UI
@@ -853,24 +848,23 @@ export const account = {
             }
         }
 
-        // Local persistent user session fallback
-        const localUser = localStorage.getItem('staysetu_current_user_v3') || localStorage.getItem('staysetu_current_user_v2');
-        if (localUser) {
-            try {
-                return JSON.parse(localUser);
-            } catch {
-                localStorage.removeItem('staysetu_current_user_v3');
-            }
+        // Local persistent user session fallback (chunk-safe)
+        const localUser = chunkStorage.getJSON('staysetu_current_user_v3') || chunkStorage.getJSON('staysetu_current_user_v2');
+        if (localUser && typeof localUser === 'object') {
+            return localUser;
         }
+        chunkStorage.removeItem('staysetu_current_user_v3');
         throw new Error('User not logged in');
     },
 
-    async create(userId, email, password, name, role = 'student') {
+    async create(userId, email, password, name, role = 'student', redirectPath = '/dashboard') {
         if (isSupabaseConfigured) {
+            const safeNext = getSafeRedirectPath(redirectPath, '/dashboard');
             const { data, error } = await supabase.auth.signUp({
                 email,
                 password,
                 options: {
+                    emailRedirectTo: `${window.location.origin}${safeNext}`,
                     data: {
                         full_name: name,
                         name,
@@ -886,17 +880,19 @@ export const account = {
                 email: u?.email || email,
                 name,
                 role,
+                session: data.session || null,
             };
         }
 
+        const uid = userId || ID.unique();
         const newUser = {
-            $id: userId || ID.unique(),
-            id: userId || ID.unique(),
+            $id: uid,
+            id: uid,
             email,
             name: name || email.split('@')[0],
             role,
         };
-        localStorage.setItem('staysetu_current_user_v3', JSON.stringify(newUser));
+        chunkStorage.setJSON('staysetu_current_user_v3', newUser);
         return newUser;
     },
 
@@ -910,23 +906,33 @@ export const account = {
             return { status: 'success', user: data.user };
         }
 
+        const uid = 'usr_' + Math.random().toString(36).substring(2, 9);
         const user = {
-            $id: 'usr_' + Math.random().toString(36).substring(2, 9),
-            id: 'usr_' + Math.random().toString(36).substring(2, 9),
+            $id: uid,
+            id: uid,
             email,
             name: email.split('@')[0],
             role: 'student',
         };
-        localStorage.setItem('staysetu_current_user_v3', JSON.stringify(user));
+        chunkStorage.setJSON('staysetu_current_user_v3', user);
         return { status: 'success', user };
     },
 
-    async createOAuth2Session(provider, successUrl) {
+    async createOAuth2Session(provider, successPathOrUrl) {
+        const currentOrigin = typeof window !== 'undefined' ? window.location.origin : '';
+        const targetPath = (typeof successPathOrUrl === 'string' && successPathOrUrl.startsWith(currentOrigin))
+            ? successPathOrUrl.slice(currentOrigin.length) || '/dashboard'
+            : getSafeRedirectPath(successPathOrUrl, '/dashboard');
+        const finalRedirectUrl = `${currentOrigin}${targetPath}`;
+
         if (isSupabaseConfigured) {
             const { error } = await supabase.auth.signInWithOAuth({
                 provider: provider || 'google',
                 options: {
-                    redirectTo: successUrl || window.location.origin + '/dashboard',
+                    redirectTo: finalRedirectUrl,
+                    queryParams: {
+                        prompt: 'select_account',
+                    },
                 }
             });
             if (error) throw error;
@@ -941,16 +947,16 @@ export const account = {
             name: 'Demo Student (Google)',
             role: 'student',
         };
-        localStorage.setItem('staysetu_current_user_v3', JSON.stringify(demoUser));
-        window.location.href = successUrl || '/dashboard';
+        chunkStorage.setJSON('staysetu_current_user_v3', demoUser);
+        window.location.href = targetPath;
     },
 
     async deleteSession() {
         if (isSupabaseConfigured) {
             await supabase.auth.signOut();
         }
-        localStorage.removeItem('staysetu_current_user_v3');
-        localStorage.removeItem('staysetu_current_user_v2');
+        chunkStorage.removeItem('staysetu_current_user_v3');
+        chunkStorage.removeItem('staysetu_current_user_v2');
         return { status: 'success' };
     },
 
